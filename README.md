@@ -10,6 +10,11 @@
 - 逐步运行日志：[reports/official_run](reports/official_run)
 - 官方源码与数据：[vendor/microeco_protocol_v1](vendor/microeco_protocol_v1)
 - 当前官方教程：[vendor/microeco_tutorial](vendor/microeco_tutorial)
+- 自建可复用 SKILL：[skills/microeco-amplicon-analysis/SKILL.md](skills/microeco-amplicon-analysis/SKILL.md)
+
+## 自建 SKILL
+
+`microeco-amplicon-analysis` 将本项目的文献来源、阶段路由、统计护栏、已知警告和交付核验封装为 Codex SKILL，并已安装到个人技能目录。其 `references/workflow.md` 给出官方 Steps 2–15、19–22 与本项目脚本和输出的逐阶段映射；`scripts/verify_project.py` 负责只读检查关键交付。项目收尾时已按该 SKILL 的 Audit 模式实际执行完整性检查、官方复现验证与 HTML 重渲染，结果为 16 类关键路径通过、236 个输出文件、137/137 静态输出、HTML 自包含检查通过。
 
 ## 环境
 
@@ -20,7 +25,7 @@
 - 临时目录：`C:\microeco_runtime\temp`
 - ASCII 运行目录：`C:\microeco_runtime\protocol_run`
 
-完整软件版本和官方输入 MD5 见 `results/summary/installed_packages.csv`、`environment_manifest.txt` 和 `input_md5.csv`。GitHub 发布版本故意不包含约 87 MB 的 CRAN 安装器、重复的 `protocol_run` 工作副本和本地 R 库，以控制仓库体积并避免提交机器特定文件。
+完整软件版本和官方输入 MD5 见 `results/summary/installed_packages.csv`、`environment_manifest.txt` 和 `input_md5.csv`。项目内 `runtime/R-4.6.2-win.exe` 是下载到本地的 CRAN 安装包。
 
 ## 版本锁定
 

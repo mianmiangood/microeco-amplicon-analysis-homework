@@ -1,0 +1,4 @@
+interface:
+  display_name: "Microeco Amplicon Analysis"
+  short_description: "Reproducible amplicon workflow from preprocessing to reporting"
+  default_prompt: "Use $microeco-amplicon-analysis to audit or run the reproducible microeco amplicon workflow."
