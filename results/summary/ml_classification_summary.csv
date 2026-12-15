@@ -1,0 +1,4 @@
+"model","selected_features","train_n","test_n","Accuracy","Kappa","AccuracyLower","AccuracyUpper","AccuracyNull","AccuracyPValue","McnemarPValue"
+"ASV_Cropping",135,66,24,"70.83%","0.417","48.91%","87.38%","50%","0.032","0.131"
+"Genus_Cropping",5,66,24,"58.33%","0.167","36.64%","77.89%","50%","0.271","0.752"
+"Genus_Fertilization",75,66,24,"91.67%","0.875","73%","98.97%","33.33%","< 0.001","NA"

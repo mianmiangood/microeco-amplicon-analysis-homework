@@ -1,0 +1,109 @@
+"","by_group","Method","Measure","Factors","Df","Fvalue","P.unadj","Significance"
+"1","Bulk soil","anova formula for Cropping*Fertilization","Observed","Cropping",1,2.73050580333946,0.111472608413376,"ns"
+"2","Bulk soil","anova formula for Cropping*Fertilization","Observed","Fertilization",2,3.1768748567857,0.0597017024121297,"ns"
+"3","Bulk soil","anova formula for Cropping*Fertilization","Observed","Cropping:Fertilization",2,1.32887039011307,0.283566428768687,"ns"
+"4","Bulk soil","anova formula for Cropping*Fertilization","Observed","Residuals",24,NA,NA,NA
+"5","Rhizosphere","anova formula for Cropping*Fertilization","Observed","Cropping",1,0.08059750007754,0.778924166290802,"ns"
+"6","Rhizosphere","anova formula for Cropping*Fertilization","Observed","Fertilization",2,12.8637206041996,0.000159728182232818,"***"
+"7","Rhizosphere","anova formula for Cropping*Fertilization","Observed","Cropping:Fertilization",2,2.54756316491423,0.099241183286883,"ns"
+"8","Rhizosphere","anova formula for Cropping*Fertilization","Observed","Residuals",24,NA,NA,NA
+"9","Endophyte","anova formula for Cropping*Fertilization","Observed","Cropping",1,0.411031524153081,0.527521805250678,"ns"
+"10","Endophyte","anova formula for Cropping*Fertilization","Observed","Fertilization",2,11.2790149018188,0.00035204629061221,"***"
+"11","Endophyte","anova formula for Cropping*Fertilization","Observed","Cropping:Fertilization",2,3.44384905770846,0.0484293201468567,"*"
+"12","Endophyte","anova formula for Cropping*Fertilization","Observed","Residuals",24,NA,NA,NA
+"13","Bulk soil","anova formula for Cropping*Fertilization","Chao1","Cropping",1,2.79980940174315,0.107261999078846,"ns"
+"14","Bulk soil","anova formula for Cropping*Fertilization","Chao1","Fertilization",2,4.26641380863015,0.0259820345986834,"*"
+"15","Bulk soil","anova formula for Cropping*Fertilization","Chao1","Cropping:Fertilization",2,1.47199171498575,0.249455605677691,"ns"
+"16","Bulk soil","anova formula for Cropping*Fertilization","Chao1","Residuals",24,NA,NA,NA
+"17","Rhizosphere","anova formula for Cropping*Fertilization","Chao1","Cropping",1,0.169360043525239,0.684333232952458,"ns"
+"18","Rhizosphere","anova formula for Cropping*Fertilization","Chao1","Fertilization",2,12.0974772938325,0.000232549813679183,"***"
+"19","Rhizosphere","anova formula for Cropping*Fertilization","Chao1","Cropping:Fertilization",2,2.22649102470322,0.129718351831935,"ns"
+"20","Rhizosphere","anova formula for Cropping*Fertilization","Chao1","Residuals",24,NA,NA,NA
+"21","Endophyte","anova formula for Cropping*Fertilization","Chao1","Cropping",1,0.94324703770346,0.341131305828682,"ns"
+"22","Endophyte","anova formula for Cropping*Fertilization","Chao1","Fertilization",2,7.62679053261869,0.00272887412139804,"**"
+"23","Endophyte","anova formula for Cropping*Fertilization","Chao1","Cropping:Fertilization",2,2.98709343024298,0.0694330072813672,"ns"
+"24","Endophyte","anova formula for Cropping*Fertilization","Chao1","Residuals",24,NA,NA,NA
+"25","Bulk soil","anova formula for Cropping*Fertilization","ACE","Cropping",1,2.95891791489743,0.0982761668537983,"ns"
+"26","Bulk soil","anova formula for Cropping*Fertilization","ACE","Fertilization",2,4.07733931915059,0.0298954309726983,"*"
+"27","Bulk soil","anova formula for Cropping*Fertilization","ACE","Cropping:Fertilization",2,1.38331116480621,0.270030018620383,"ns"
+"28","Bulk soil","anova formula for Cropping*Fertilization","ACE","Residuals",24,NA,NA,NA
+"29","Rhizosphere","anova formula for Cropping*Fertilization","ACE","Cropping",1,0.166555499046762,0.686809486546901,"ns"
+"30","Rhizosphere","anova formula for Cropping*Fertilization","ACE","Fertilization",2,11.7846093275314,0.000272033684953003,"***"
+"31","Rhizosphere","anova formula for Cropping*Fertilization","ACE","Cropping:Fertilization",2,2.10134054437691,0.144228186410432,"ns"
+"32","Rhizosphere","anova formula for Cropping*Fertilization","ACE","Residuals",24,NA,NA,NA
+"33","Endophyte","anova formula for Cropping*Fertilization","ACE","Cropping",1,1.08643629188328,0.307648568758332,"ns"
+"34","Endophyte","anova formula for Cropping*Fertilization","ACE","Fertilization",2,8.36527018794783,0.0017518335408204,"**"
+"35","Endophyte","anova formula for Cropping*Fertilization","ACE","Cropping:Fertilization",2,3.12208685523074,0.0623496779799887,"ns"
+"36","Endophyte","anova formula for Cropping*Fertilization","ACE","Residuals",24,NA,NA,NA
+"37","Bulk soil","anova formula for Cropping*Fertilization","Shannon","Cropping",1,3.67621278248346,0.0671719497906608,"ns"
+"38","Bulk soil","anova formula for Cropping*Fertilization","Shannon","Fertilization",2,2.28945353537934,0.123023337669486,"ns"
+"39","Bulk soil","anova formula for Cropping*Fertilization","Shannon","Cropping:Fertilization",2,1.59793782253337,0.223099368273977,"ns"
+"40","Bulk soil","anova formula for Cropping*Fertilization","Shannon","Residuals",24,NA,NA,NA
+"41","Rhizosphere","anova formula for Cropping*Fertilization","Shannon","Cropping",1,0.363526538852051,0.552209669773647,"ns"
+"42","Rhizosphere","anova formula for Cropping*Fertilization","Shannon","Fertilization",2,2.72861270815492,0.0855525272087507,"ns"
+"43","Rhizosphere","anova formula for Cropping*Fertilization","Shannon","Cropping:Fertilization",2,2.84286801598382,0.0779760163917078,"ns"
+"44","Rhizosphere","anova formula for Cropping*Fertilization","Shannon","Residuals",24,NA,NA,NA
+"45","Endophyte","anova formula for Cropping*Fertilization","Shannon","Cropping",1,1.8308401077471,0.18863771877837,"ns"
+"46","Endophyte","anova formula for Cropping*Fertilization","Shannon","Fertilization",2,27.0797775671257,7.02667642171685e-07,"***"
+"47","Endophyte","anova formula for Cropping*Fertilization","Shannon","Cropping:Fertilization",2,4.01061442782662,0.031425266285844,"*"
+"48","Endophyte","anova formula for Cropping*Fertilization","Shannon","Residuals",24,NA,NA,NA
+"49","Bulk soil","anova formula for Cropping*Fertilization","Simpson","Cropping",1,2.51689440620399,0.125721285620048,"ns"
+"50","Bulk soil","anova formula for Cropping*Fertilization","Simpson","Fertilization",2,19.3547875827213,9.87480657091001e-06,"***"
+"51","Bulk soil","anova formula for Cropping*Fertilization","Simpson","Cropping:Fertilization",2,2.11886212808413,0.142094930740748,"ns"
+"52","Bulk soil","anova formula for Cropping*Fertilization","Simpson","Residuals",24,NA,NA,NA
+"53","Rhizosphere","anova formula for Cropping*Fertilization","Simpson","Cropping",1,0.0487237280291775,0.827166208429536,"ns"
+"54","Rhizosphere","anova formula for Cropping*Fertilization","Simpson","Fertilization",2,0.070870743092755,0.931776513113218,"ns"
+"55","Rhizosphere","anova formula for Cropping*Fertilization","Simpson","Cropping:Fertilization",2,1.40157815035599,0.265646215656433,"ns"
+"56","Rhizosphere","anova formula for Cropping*Fertilization","Simpson","Residuals",24,NA,NA,NA
+"57","Endophyte","anova formula for Cropping*Fertilization","Simpson","Cropping",1,0.979936852829219,0.332090364304371,"ns"
+"58","Endophyte","anova formula for Cropping*Fertilization","Simpson","Fertilization",2,13.6637914759755,0.000109225775789855,"***"
+"59","Endophyte","anova formula for Cropping*Fertilization","Simpson","Cropping:Fertilization",2,2.32244450499521,0.119665559178035,"ns"
+"60","Endophyte","anova formula for Cropping*Fertilization","Simpson","Residuals",24,NA,NA,NA
+"61","Bulk soil","anova formula for Cropping*Fertilization","InvSimpson","Cropping",1,4.37626001786597,0.0471988709760807,"*"
+"62","Bulk soil","anova formula for Cropping*Fertilization","InvSimpson","Fertilization",2,19.5946673765696,9.01175761195384e-06,"***"
+"63","Bulk soil","anova formula for Cropping*Fertilization","InvSimpson","Cropping:Fertilization",2,2.0134962727359,0.155459377523814,"ns"
+"64","Bulk soil","anova formula for Cropping*Fertilization","InvSimpson","Residuals",24,NA,NA,NA
+"65","Rhizosphere","anova formula for Cropping*Fertilization","InvSimpson","Cropping",1,1.27371143199846,0.270227176243504,"ns"
+"66","Rhizosphere","anova formula for Cropping*Fertilization","InvSimpson","Fertilization",2,0.983975158526966,0.388403237849113,"ns"
+"67","Rhizosphere","anova formula for Cropping*Fertilization","InvSimpson","Cropping:Fertilization",2,2.2594546547869,0.126165308767145,"ns"
+"68","Rhizosphere","anova formula for Cropping*Fertilization","InvSimpson","Residuals",24,NA,NA,NA
+"69","Endophyte","anova formula for Cropping*Fertilization","InvSimpson","Cropping",1,0.264181642160804,0.611962051044711,"ns"
+"70","Endophyte","anova formula for Cropping*Fertilization","InvSimpson","Fertilization",2,10.8819757829008,0.000432765561187072,"***"
+"71","Endophyte","anova formula for Cropping*Fertilization","InvSimpson","Cropping:Fertilization",2,2.06353590479225,0.148950044412549,"ns"
+"72","Endophyte","anova formula for Cropping*Fertilization","InvSimpson","Residuals",24,NA,NA,NA
+"73","Bulk soil","anova formula for Cropping*Fertilization","Fisher","Cropping",1,3.11117245052444,0.0904846533605919,"ns"
+"74","Bulk soil","anova formula for Cropping*Fertilization","Fisher","Fertilization",2,3.29777943755828,0.054279296790276,"ns"
+"75","Bulk soil","anova formula for Cropping*Fertilization","Fisher","Cropping:Fertilization",2,1.25947175075182,0.301898033361446,"ns"
+"76","Bulk soil","anova formula for Cropping*Fertilization","Fisher","Residuals",24,NA,NA,NA
+"77","Rhizosphere","anova formula for Cropping*Fertilization","Fisher","Cropping",1,0.0377493226725663,0.847582583425973,"ns"
+"78","Rhizosphere","anova formula for Cropping*Fertilization","Fisher","Fertilization",2,12.435502037264,0.000196752272883948,"***"
+"79","Rhizosphere","anova formula for Cropping*Fertilization","Fisher","Cropping:Fertilization",2,2.40074305289212,0.112087229466883,"ns"
+"80","Rhizosphere","anova formula for Cropping*Fertilization","Fisher","Residuals",24,NA,NA,NA
+"81","Endophyte","anova formula for Cropping*Fertilization","Fisher","Cropping",1,0.437355684823393,0.514700905381349,"ns"
+"82","Endophyte","anova formula for Cropping*Fertilization","Fisher","Fertilization",2,10.0357097292479,0.000680221630297424,"***"
+"83","Endophyte","anova formula for Cropping*Fertilization","Fisher","Cropping:Fertilization",2,3.43517461927424,0.0487569340051098,"*"
+"84","Endophyte","anova formula for Cropping*Fertilization","Fisher","Residuals",24,NA,NA,NA
+"85","Bulk soil","anova formula for Cropping*Fertilization","Pielou","Cropping",1,0.673618487330206,0.419870750568149,"ns"
+"86","Bulk soil","anova formula for Cropping*Fertilization","Pielou","Fertilization",2,8.05731961501254,0.00210329510772327,"**"
+"87","Bulk soil","anova formula for Cropping*Fertilization","Pielou","Cropping:Fertilization",2,0.621004451403473,0.54581807526797,"ns"
+"88","Bulk soil","anova formula for Cropping*Fertilization","Pielou","Residuals",24,NA,NA,NA
+"89","Rhizosphere","anova formula for Cropping*Fertilization","Pielou","Cropping",1,0.722420694278259,0.403750693833104,"ns"
+"90","Rhizosphere","anova formula for Cropping*Fertilization","Pielou","Fertilization",2,0.147776563947288,0.86340271372138,"ns"
+"91","Rhizosphere","anova formula for Cropping*Fertilization","Pielou","Cropping:Fertilization",2,1.52104806037772,0.238808991584113,"ns"
+"92","Rhizosphere","anova formula for Cropping*Fertilization","Pielou","Residuals",24,NA,NA,NA
+"93","Endophyte","anova formula for Cropping*Fertilization","Pielou","Cropping",1,3.09365748757937,0.0913436469510603,"ns"
+"94","Endophyte","anova formula for Cropping*Fertilization","Pielou","Fertilization",2,24.8235168483771,1.43440499419461e-06,"***"
+"95","Endophyte","anova formula for Cropping*Fertilization","Pielou","Cropping:Fertilization",2,3.57906701935941,0.0436191908812158,"*"
+"96","Endophyte","anova formula for Cropping*Fertilization","Pielou","Residuals",24,NA,NA,NA
+"97","Bulk soil","anova formula for Cropping*Fertilization","Coverage","Cropping",1,2.74601897879184,0.110513586319234,"ns"
+"98","Bulk soil","anova formula for Cropping*Fertilization","Coverage","Fertilization",2,5.80678895083371,0.00877298962602555,"**"
+"99","Bulk soil","anova formula for Cropping*Fertilization","Coverage","Cropping:Fertilization",2,1.51629416795465,0.239818857983848,"ns"
+"100","Bulk soil","anova formula for Cropping*Fertilization","Coverage","Residuals",24,NA,NA,NA
+"101","Rhizosphere","anova formula for Cropping*Fertilization","Coverage","Cropping",1,0.645331294651497,0.429671539318741,"ns"
+"102","Rhizosphere","anova formula for Cropping*Fertilization","Coverage","Fertilization",2,7.94451316737185,0.00225057594899381,"**"
+"103","Rhizosphere","anova formula for Cropping*Fertilization","Coverage","Cropping:Fertilization",2,1.12724595670282,0.340479903827251,"ns"
+"104","Rhizosphere","anova formula for Cropping*Fertilization","Coverage","Residuals",24,NA,NA,NA
+"105","Endophyte","anova formula for Cropping*Fertilization","Coverage","Cropping",1,4.42502313640009,0.0460800140597358,"*"
+"106","Endophyte","anova formula for Cropping*Fertilization","Coverage","Fertilization",2,1.79051855390041,0.188455054320019,"ns"
+"107","Endophyte","anova formula for Cropping*Fertilization","Coverage","Cropping:Fertilization",2,2.24351434456802,0.127870117751814,"ns"
+"108","Endophyte","anova formula for Cropping*Fertilization","Coverage","Residuals",24,NA,NA,NA

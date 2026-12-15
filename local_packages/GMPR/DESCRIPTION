@@ -1,0 +1,12 @@
+Package: GMPR
+Type: Package
+Title: Geometric Mean of Pairwise Ratios
+Version: 0.1.3
+Author: Chen Jun; Zhang Lujun; pure-R compatibility rebuild
+Maintainer: Local Analysis <local@example.invalid>
+Description: Pure-R compatibility implementation of the published GMPR
+    algorithm for environments where the original compiled package is not
+    available.
+License: GPL-3
+Encoding: UTF-8
+NeedsCompilation: no

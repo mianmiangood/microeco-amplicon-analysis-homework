@@ -1,0 +1,23 @@
+# Local runtime, installers and duplicate working copies
+runtime/
+protocol_run/
+
+# R / RStudio local state
+.Rproj.user/
+.Rhistory
+/.RData
+.Ruserdata
+
+# Temporary outputs and secrets
+tmp_output/
+maaslin_output*/
+.env
+.env.*
+*.token
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

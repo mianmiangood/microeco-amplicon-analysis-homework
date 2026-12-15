@@ -1,0 +1,278 @@
+STEP: Rcode\Step8_AlphaDiversity_diff.R 
+WORKING DIRECTORY: C:/microeco_runtime/protocol_run 
+STARTED: 2026-12-15 19:32:15 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(magrittr)
+
+> output_dir <- "./Output/1.Amplicon/Stage4_AlphaDiversity"
+
+> input_path <- file.path(output_dir, "amplicon_16S_microtable_rarefy_withalphadiv.RData")
+
+> if (!file.exists(input_path)) {
++     stop("Please first run the script of last step !")
++ }
+
+> load(input_path)
+
+> measure <- "Shannon"
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable, group = "Cropping", 
++     by_group = "Compartment")
+
+> tmp$cal_diff(method = "wilcox", measure = measure)
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Cropping_bycompart_wilcox.csv"))
+
+> g1 <- tmp$plot_alpha(measure = measure)
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Cropping_bycompart_wilcox_boxplot.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> g1 <- tmp$plot_alpha(measure = measure, plot_type = "errorbar", 
++     add_line = TRUE, line_type = 2)
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Cropping_bycompart_wilcox_errorbar_line.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> measure <- "Shannon"
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable, group = "Fertilization", 
++     by_group = "Compartment")
+
+> tmp$cal_diff(method = "wilcox", measure = measure)
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Fertilization_bycompart_wilcox.csv"))
+
+> g1 <- tmp$plot_alpha(measure = measure, y_increase = 0.05)
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Fertilization_bycompart_wilcox_boxplot.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> tmp$cal_diff(method = "anova", measure = measure)
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Fertilization_bycompart_anova.csv"))
+
+> g1 <- tmp$plot_alpha(measure = measure)
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Fertilization_bycompart_anova_boxplot.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> tmp$cal_diff(method = "KW_dunn", measure = measure, 
++     KW_dunn_letter = TRUE)
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Fertilization_bycompart_KW_dunn.csv"))
+
+> g1 <- tmp$plot_alpha(measure = measure)
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Fertilization_bycompart_KW_dunn_boxplot.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable, by_group = "Compartment")
+
+> measure <- "Shannon"
+
+> tmp$cal_diff(method = "anova", measure = measure, 
++     formula = "Cropping*Fertilization")
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Cropping_Fertilization_bycompart_twowayanova.csv"))
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable, by_group = "Compartment")
+
+> tmp$cal_diff(method = "anova", formula = "Cropping*Fertilization")
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Cropping_Fertilization_bycompart_twowayanova_allmeasures.csv"))
+
+> g1 <- tmp$plot_alpha()
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Cropping_Fertilization_bycompart_twowayanova_allmeasures_heatmap.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 7)
+
+> measure <- "Shannon"
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable, group = "Cropping", 
++     by_group = "Compartment", by_ID = "Plant_ID")
+
+> tmp$cal_diff(method = "wilcox", measure = measure)
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Cropping_bycompart_wilcox_paireddata.csv"))
+
+> tmp$cal_diff(method = "t.test", measure = measure)
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Cropping_bycompart_ttest_paireddata.csv"))
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable)
+
+> tmp$cal_diff(method = "lm", formula = "Compartment+Cropping+Fertilization")
+
+> tmp$res_diff %<>% .[.$Factors != "(Intercept)", ]
+
+> tmp$res_diff$Factors %<>% gsub("CompartmentRhizosphere", 
++     "Compartment: Rhizosphere", .)
+
+> tmp$res_diff$Factors %<>% gsub("CompartmentEndophyte", 
++     "Compartment: Endophyte", .)
+
+> tmp$res_diff$Factors %<>% gsub("CroppingRC", "Cropping: RC", 
++     .)
+
+> tmp$res_diff$Factors %<>% gsub("FertilizationNPK", 
++     "Fertilization: NPK", .)
+
+> tmp$res_diff$Factors %<>% gsub("FertilizationNPKS", 
++     "Fertilization: NPKS", .)
+
+> g1 <- tmp$plot_alpha(heatmap_cell = "Estimate", heatmap_lab_fill = "Coef", 
++     xtext_angle = 50, text_x_order = c("Compartment: Rhizosphere", 
++         "Compartment: Endophyte", "Cropping: RC", "Fertilization: NPK", 
++         "Fertilization: NPKS")) + theme(legend.position = "left")
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Cropping_Fertilization_Compartment_lm_heatmap.png"), 
++     g1, base_aspect_ratio = 1.6, dpi = 300, base_height = 7)
+
+> tmp$res_diff %<>% .[.$Measure == "Shannon", ]
+
+> g1 <- tmp$plot_alpha(coefplot_sig_pos = 3)
+
+> g1 <- g1 + theme(axis.text.y = element_text(size = 13, 
++     color = "black"), axis.title.x = element_text(size = 13, 
++     color = "black"))
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Cropping_Fertilization_Compartment_lm_Shannon_errorbar.png"), 
++     g1, base_aspect_ratio = 1.6, dpi = 300, base_height = 7)
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable)
+
+> tmp$cal_diff(method = "lme", formula = "Cropping+Fertilization+(1|Compartment)")
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Cropping_Fertilization_lme.csv"))
+
+> g1 <- tmp$plot_alpha()
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Cropping_Fertilization_lme.png"), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 7)
+
+> tmp_microtable_endophyte <- clone(tmp_microtable)
+
+> tmp_microtable_endophyte$sample_table %<>% .[.$Compartment == 
++     "Endophyte", ]
+
+> tmp_microtable_endophyte$tidy_dataset()
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable_endophyte)
+
+> tmp$cal_diff(method = "lm", formula = "Cropping+Fertilization")
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Cropping_Fertilization_lm_Endophyte.csv"))
+
+> g1 <- tmp$plot_alpha(heatmap_cell = "Estimate", heatmap_lab_fill = "Coef")
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Cropping_Fertilization_lm_Endophyte.png"), 
++     g1, base_aspect_ratio = 1, dpi = 300, base_height = 7)
+
+> measure <- "Shannon"
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable_endophyte, 
++     group = "Group")
+
+> tmp$cal_diff(method = "anova")
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Group_Endophyte_anova.csv"))
+
+> g1 <- tmp$plot_alpha(measure = measure, add_sig_text_size = 5)
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Group_Endophyte_anova.png"), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 5)
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable_endophyte, 
++     group = "Fertilization")
+
+> tmp$cal_diff(method = "KW_dunn", KW_dunn_letter = TRUE)
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Fertilization_KW_dunn_Endophyte.csv"))
+
+> g1 <- tmp$plot_alpha(plot_type = "ggdotplot", fill = "Fertilization", 
++     alpha = 0.3, size = 2, y_increase = 0.4, add = "mean_se", 
++     xtext_angle = 0, add_sig_text_size = 5)
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Fertilization_KW_dunn_Endophyte.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> tmp <- trans_alpha$new(dataset = tmp_microtable_endophyte, 
++     group = "Fertilization", by_group = "Cropping")
+
+> tmp$cal_diff(method = "wilcox")
+
+> write.csv(tmp$res_diff, file.path(output_dir, "AlphaDiv_Fertilization_byCropping_wilcox_Endophyte.csv"))
+
+> g1 <- tmp$plot_alpha(plot_type = "ggviolin", fill = "Fertilization", 
++     alpha = 0.3, y_start = 0.3, y_increase = 0.15, add = "mean_se", 
++     xtext_angle = 0)
+
+> cowplot::save_plot(file.path(output_dir, "AlphaDiv_Fertilization_byCropping_wilcox_Endophyte.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+
+FINISHED: 2026-12-15 19:32:39 
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggpubr_1.0.0    agricolae_1.3-8 magrittr_2.0.5  microeco_2.5.0 
+[5] ggplot2_4.0.5  
+
+loaded via a namespace (and not attached):
+  [1] Rdpack_2.6.6        dunn.test_1.4.3     gld_2.6.8          
+  [4] permute_0.10-1      sandwich_3.1-3      readxl_1.6.0       
+  [7] rlang_1.3.0         multcomp_1.4-32     matrixStats_1.5.0  
+ [10] e1071_1.7-17        compiler_4.6.2      mgcv_1.9-4         
+ [13] vctrs_0.7.4         reshape2_1.4.5      stringr_1.6.0      
+ [16] pkgconfig_2.0.3     crayon_1.5.3        backports_1.5.1    
+ [19] XVector_0.54.0      labeling_0.4.3      tzdb_0.5.0         
+ [22] nloptr_2.2.1        haven_2.6.0         purrr_1.2.2        
+ [25] modeltools_0.2-25   broom_1.0.13        parallel_4.6.2     
+ [28] cluster_2.1.8.3     DescTools_0.99.60   R6_2.6.1           
+ [31] coin_1.4-6          stringi_1.8.9       RColorBrewer_1.1-3 
+ [34] car_3.1-5           boot_1.3-32         numDeriv_2016.8-1.1
+ [37] lmtest_0.9-40       cellranger_1.1.0    Rcpp_1.1.2         
+ [40] Seqinfo_1.4.0       zoo_1.9-1           readr_2.2.0        
+ [43] IRanges_2.48.0      Matrix_1.7-6        splines_4.6.2      
+ [46] igraph_2.3.4        tidyselect_1.2.1    rstudioapi_0.19.0  
+ [49] abind_1.4-8         vegan_2.7-8         codetools_0.2-20   
+ [52] lmerTest_3.2-1      lattice_0.23-1      tibble_3.3.1       
+ [55] plyr_1.8.9          withr_3.0.3         S7_1.0.1           
+ [58] survival_3.8-12     proxy_0.4-29        Biostrings_2.82.0  
+ [61] pillar_1.11.1       carData_3.0-6       nortest_1.0-4      
+ [64] stats4_4.6.2        reformulas_0.4.4    insight_1.7.0      
+ [67] generics_0.1.4      S4Vectors_0.52.1    hms_1.1.4          
+ [70] scales_1.4.0        rootSolve_1.8.2.4   minqa_1.2.8        
+ [73] class_7.3-24        glue_1.8.1          lmom_3.3           
+ [76] tools_4.6.2         data.table_1.18.6.1 lme4_2.1-0         
+ [79] ggsignif_0.6.4      forcats_1.0.1       Exact_3.3          
+ [82] fs_2.1.0            mvtnorm_1.5-0       cowplot_1.2.0      
+ [85] grid_4.6.2          tidyr_1.3.2         rcompanion_2.5.4   
+ [88] ape_5.8-1           rbibutils_2.4.1     libcoin_1.0-13     
+ [91] nlme_3.1-171        performance_0.20.0  Formula_1.2-6      
+ [94] cli_3.6.6           expm_1.0-1          dplyr_1.2.1        
+ [97] gtable_0.3.6        rstatix_1.1.0       digest_0.6.39      
+[100] BiocGenerics_0.60.1 TH.data_1.1-5       farver_2.1.2       
+[103] lifecycle_1.0.5     httr_1.4.9          multcompView_0.1-12
+[106] FSA_0.10.2          MASS_7.3-66        

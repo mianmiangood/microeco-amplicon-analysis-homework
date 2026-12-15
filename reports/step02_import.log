@@ -1,0 +1,30 @@
+STEP: Rcode\Step2_Import_amplicon_files.R 
+WORKING DIRECTORY: C:/Users/<U+738B><U+661F><U+8D8A>/Desktop/<U+7B14><U+8BB0>/microeco_amplicon_analysis/protocol_run 
+STARTED: 2026-12-14 23:29:16 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(file2meco)
+
+> library(magrittr)
+
+> library(readxl)
+
+> output_dir <- "./Output/1.Amplicon/Stage2_amplicon_microtable"
+
+> if (!dir.exists(output_dir)) {
++     dir.create(output_dir, recursive = TRUE)
++ }
+
+> tmp <- "Input/1.Amplicon/QIIME2_qza"
+
+> tmp_microtable <- qiime2meco(feature_table = file.path(tmp, 
++     "feature_table_filter.qza"), taxonomy_table = file.path(tmp, 
++     "taxonomy.qza"), phylo_tree = file.path(tmp, "rooted_tree.qza"), 
++     rep_fasta = file.path(tmp, "sequences_filter.qza"))
+
+> tmp_sample <- as.data.frame(read_excel("Input/1.Amplicon/Sample_info.xlsx", 
++     col_names = TRUE), stringsAsFactors = FALSE)

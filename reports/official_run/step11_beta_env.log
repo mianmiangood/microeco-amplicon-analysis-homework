@@ -1,0 +1,317 @@
+STEP: Rcode\Step11_BetaDiversity_withEnv.R 
+WORKING DIRECTORY: C:/microeco_runtime/protocol_run 
+STARTED: 2026-12-15 19:33:42 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(magrittr)
+
+> library(ggplot2)
+
+> theme_set(theme_bw())
+
+> output_dir <- "./Output/1.Amplicon/Stage5_BetaDiversity"
+
+> if (!dir.exists(output_dir)) {
++     dir.create(output_dir, recursive = TRUE)
++ }
+
+> input_path <- "./Output/1.Amplicon/Stage2_amplicon_microtable/amplicon_16S_microtable_rarefy.RData"
+
+> if (!file.exists(input_path)) {
++     stop("Please first run the scripts in Stage2 !")
++ }
+
+> load(input_path)
+
+> tmp_microtable_rarefy_rhizo <- clone(amplicon_16S_microtable_rarefy)
+
+> tmp_microtable_rarefy_rhizo$sample_table %<>% .[.$Compartment == 
++     "Rhizosphere", ]
+
+> tmp_microtable_rarefy_rhizo$tidy_dataset()
+
+> measure <- "bray"
+
+> tmp_microtable_rarefy_rhizo$cal_betadiv(method = measure)
+
+> method <- "dbRDA"
+
+> t1 <- trans_env$new(dataset = tmp_microtable_rarefy_rhizo, 
++     env_cols = 7:19, standardize = TRUE)
+
+> t1$cal_ordination(method = method, use_measure = "bray")
+
+> t1$cal_ordination_anova()
+
+> t1$cal_ordination_envfit()
+
+> capture.output(t1$res_ordination_R2, file = file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_dbRDA_rawoutput.txt"))
+
+> capture.output(t1$res_ordination_envfit, file = file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_dbRDA_rawoutput.txt"), append = TRUE)
+
+> write.csv(t1$res_ordination_terms, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_dbRDA_termssig.csv"))
+
+> write.csv(t1$res_ordination_axis, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_dbRDA_axissig.csv"))
+
+> t1$trans_ordination(adjust_arrow_length = TRUE, min_perc_env = 0.2, 
++     max_perc_env = 1)
+
+> write.csv(t1$res_ordination_trans$df_sites, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_dbRDA_trans_sample.csv"))
+
+> write.csv(t1$res_ordination_trans$df_arrows, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_dbRDA_trans_arrow.csv"))
+
+> g1 <- t1$plot_ordination(plot_color = "Group", plot_shape = "Group")
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_dbRDA.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> t1$cal_ordination(method = method, use_measure = "bray", 
++     feature_sel = TRUE)
+Step: R2.adj= 0 
+Call: use_data ~ 1 
+ 
+                 R2.adjusted
+<All variables>  0.337819182
++ PN             0.185642368
++ MC             0.127561266
++ AP             0.114504740
++ NO3            0.081946816
++ TN             0.070778591
++ EC             0.057383064
++ SOM            0.055253507
++ pH             0.046626860
++ MN             0.044671802
++ Resp           0.043582252
++ AK             0.020944610
++ PC             0.001426288
+<model>          0.000000000
++ NH4           -0.003667882
+
+     Df    AIC      F Pr(>F)   
++ PN  1 27.822 7.6109  0.002 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.1856424 
+Call: use_data ~ PN 
+ 
+                R2.adjusted
+<All variables>   0.3378192
++ SOM             0.2280485
++ Resp            0.2279287
++ AK              0.2172035
++ MN              0.2136584
++ TN              0.2129244
++ AP              0.2021099
++ pH              0.1984857
++ EC              0.1984774
++ NO3             0.1926960
++ PC              0.1914083
++ MC              0.1900398
++ NH4             0.1873779
+<model>           0.1856424
+
+      Df    AIC      F Pr(>F)  
++ SOM  1 27.126 2.5381  0.014 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Step: R2.adj= 0.2280485 
+Call: use_data ~ PN + SOM 
+ 
+                R2.adjusted
+<All variables>   0.3378192
++ EC              0.2443457
++ TN              0.2423750
++ Resp            0.2397207
++ AP              0.2385639
++ NO3             0.2372288
++ MN              0.2366684
++ MC              0.2340304
++ AK              0.2337620
++ NH4             0.2321656
++ PC              0.2296890
++ pH              0.2288377
+<model>           0.2280485
+
+     Df    AIC      F Pr(>F)  
++ EC  1 27.354 1.5823  0.074 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+> t1$trans_ordination(adjust_arrow_length = TRUE, min_perc_env = 0.2, 
++     max_perc_env = 1)
+
+> g1 <- t1$plot_ordination(plot_color = "Group", plot_shape = "Group")
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_dbRDA_featuresel.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> method <- "RDA"
+
+> t1 <- trans_env$new(dataset = tmp_microtable_rarefy_rhizo, 
++     env_cols = 7:19, standardize = TRUE)
+
+> t1$cal_ordination(method = method, taxa_level = "Genus")
+
+> t1$cal_ordination_anova()
+
+> t1$cal_ordination_envfit()
+
+> capture.output(t1$res_ordination_R2, file = file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_RDA_Genus_rawoutput.txt"))
+
+> capture.output(t1$res_ordination_envfit, file = file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_RDA_Genus_rawoutput.txt"), append = TRUE)
+
+> write.csv(t1$res_ordination_terms, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_RDA_Genus_termssig.csv"))
+
+> write.csv(t1$res_ordination_axis, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_RDA_Genus_axissig.csv"))
+
+> t1$trans_ordination(adjust_arrow_length = TRUE, min_perc_env = 0.2, 
++     max_perc_env = 1, min_perc_tax = 0.2, max_perc_tax = 1)
+
+> write.csv(t1$res_ordination_trans$df_sites, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_RDA_Genus_trans_sample.csv"))
+
+> write.csv(t1$res_ordination_trans$df_arrows, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_RDA_Genus_trans_arrowenv.csv"))
+
+> write.csv(t1$res_ordination_trans$df_arrows_spe, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_RDA_Genus_trans_arrowspe.csv"))
+
+> g1 <- t1$plot_ordination(plot_color = "Group", plot_shape = "Group")
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_RDA_Genus.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> method <- "CCA"
+
+> t1 <- trans_env$new(dataset = tmp_microtable_rarefy_rhizo, 
++     env_cols = 7:19, standardize = TRUE)
+
+> t1$cal_ordination(method = method, taxa_level = "Genus")
+
+> t1$cal_ordination_anova()
+
+> t1$cal_ordination_envfit()
+
+> capture.output(t1$res_ordination_R2, file = file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_CCA_Genus_rawoutput.txt"))
+
+> capture.output(t1$res_ordination_envfit, file = file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_CCA_Genus_rawoutput.txt"), append = TRUE)
+
+> write.csv(t1$res_ordination_terms, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_CCA_Genus_termssig.csv"))
+
+> write.csv(t1$res_ordination_axis, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_CCA_Genus_axissig.csv"))
+
+> t1$trans_ordination(adjust_arrow_length = TRUE, min_perc_env = 0.2, 
++     max_perc_env = 1, min_perc_tax = 0.2, max_perc_tax = 1)
+
+> write.csv(t1$res_ordination_trans$df_sites, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_CCA_Genus_trans_sample.csv"))
+
+> write.csv(t1$res_ordination_trans$df_arrows, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_CCA_Genus_trans_arrowenv.csv"))
+
+> write.csv(t1$res_ordination_trans$df_arrows_spe, file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_CCA_Genus_trans_arrowspe.csv"))
+
+> g1 <- t1$plot_ordination(plot_color = "Group", plot_shape = "Group")
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_CCA_Genus.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> t1 <- trans_env$new(dataset = tmp_microtable_rarefy_rhizo, 
++     env_cols = 7:19, standardize = TRUE)
+
+> t1$cal_mantel(use_measure = "bray")
+
+> write.csv(t1$res_mantel, file.path(output_dir, "BetaDiv_mantel_rhizo_bray.csv"))
+
+> t1$cal_mantel(partial_mantel = TRUE, use_measure = "bray")
+
+> write.csv(t1$res_mantel, file.path(output_dir, "BetaDiv_mantel_rhizo_bray_partial.csv"))
+
+> t1$cal_mantel(by_group = "Cropping", use_measure = "bray")
+
+> write.csv(t1$res_mantel, file.path(output_dir, "BetaDiv_mantel_rhizo_bray_byCropping.csv"))
+
+> t1$cal_mantel(by_group = "Cropping", partial_mantel = TRUE, 
++     use_measure = "bray")
+
+> write.csv(t1$res_mantel, file.path(output_dir, "BetaDiv_mantel_rhizo_bray_byCropping_partial.csv"))
+
+> t1 <- trans_env$new(dataset = tmp_microtable_rarefy_rhizo, 
++     env_cols = 7:19, standardize = TRUE)
+
+> g1 <- t1$plot_scatterfit(x = tmp_microtable_rarefy_rhizo$beta_diversity$bray[rownames(t1$data_env), 
++     rownames(t1$data_env)], y = "pH", type = "cor", group = "Cropping", 
++     group_order = c("CC", "RC"), point_size = 3, point_alpha = 0.6, 
++     line_se = TRUE, line_size = 1.5, shape_values = c(16, 17), 
++     y_axis_title = "Euclidean distance of pH", x_axis_title = "Bray-Curtis distance", 
++     size = 5)
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_scatterfit_pH_Bray.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+
+FINISHED: 2026-12-15 19:34:48 
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] magrittr_2.0.5 microeco_2.5.0 ggplot2_4.0.5 
+
+loaded via a namespace (and not attached):
+ [1] tidyr_1.3.2         generics_0.1.4      rstatix_1.1.0      
+ [4] stringi_1.8.9       lattice_0.23-1      digest_0.6.39      
+ [7] grid_4.6.2          RColorBrewer_1.1-3  plyr_1.8.9         
+[10] Matrix_1.7-6        ggrepel_0.9.8       ape_5.8-1          
+[13] backports_1.5.1     Formula_1.2-6       mgcv_1.9-4         
+[16] purrr_1.2.2         scales_1.4.0        permute_0.10-1     
+[19] Biostrings_2.82.0   abind_1.4-8         cli_3.6.6          
+[22] rlang_1.3.0         crayon_1.5.3        XVector_0.54.0     
+[25] cowplot_1.2.0       splines_4.6.2       withr_3.0.3        
+[28] vegan_2.7-8         tools_4.6.2         parallel_4.6.2     
+[31] reshape2_1.4.5      ggsignif_0.6.4      dplyr_1.2.1        
+[34] ggpubr_1.0.0        BiocGenerics_0.60.1 broom_1.0.13       
+[37] vctrs_0.7.4         R6_2.6.1            stats4_4.6.2       
+[40] lifecycle_1.0.5     Seqinfo_1.4.0       stringr_1.6.0      
+[43] car_3.1-5           S4Vectors_0.52.1    IRanges_2.48.0     
+[46] MASS_7.3-66         cluster_2.1.8.3     pkgconfig_2.0.3    
+[49] pillar_1.11.1       gtable_0.3.6        data.table_1.18.6.1
+[52] glue_1.8.1          Rcpp_1.1.2          tibble_3.3.1       
+[55] tidyselect_1.2.1    farver_2.1.2        nlme_3.1-171       
+[58] igraph_2.3.4        carData_3.0-6       labeling_0.4.3     
+[61] compiler_4.6.2      S7_1.0.1           

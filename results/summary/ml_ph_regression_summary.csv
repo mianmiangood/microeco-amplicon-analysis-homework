@@ -1,0 +1,2 @@
+"response","train_n","test_n","RMSE","Rsquared","MAE","predictors"
+"pH",66,24,0.1512,0.5052,0.1372,831

@@ -1,0 +1,2 @@
+"","Comparison","Measure","Method","Group","P.unadj","P.adj","log2FoldChange","Significance"
+"RC","RC - CC","group_distance","Wilcoxon Rank Sum Test","CC",0.000284453527376017,0.000284453527376017,-0.115612833947004,"***"

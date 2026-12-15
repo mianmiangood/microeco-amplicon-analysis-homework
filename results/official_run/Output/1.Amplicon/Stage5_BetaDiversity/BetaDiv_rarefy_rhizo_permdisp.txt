@@ -1,0 +1,19 @@
+
+Permutation test for homogeneity of multivariate dispersions
+Permutation: free
+Number of permutations: 999
+
+Response: Distances
+          Df   Sum Sq    Mean Sq      F N.Perm Pr(>F)
+Groups     5 0.004746 0.00094928 0.5543    999  0.738
+Residuals 24 0.041100 0.00171249                     
+
+Pairwise comparisons:
+(Observed p-value below diagonal, permuted p-value above diagonal)
+          CC-CK   RC-CK  CC-NPK  RC-NPK CC-NPKS RC-NPKS
+CC-CK           0.91500 0.32300 0.89500 0.69200   0.689
+RC-CK   0.90999         0.25100 0.97000 0.67500   0.683
+CC-NPK  0.30366 0.25475         0.25000 0.38200   0.515
+RC-NPK  0.89188 0.97658 0.24724         0.68400   0.711
+CC-NPKS 0.68009 0.65552 0.37867 0.64816           0.925
+RC-NPKS 0.67266 0.67658 0.49967 0.67835 0.91761        

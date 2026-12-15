@@ -1,0 +1,7 @@
+"","by_group","Groups","measure","R","p.value","p.adjusted","Significance"
+"1","RC","NPK vs CK","bray",0.968,0.006,0.0105,"*"
+"2","RC","NPK vs NPKS","bray",0.22,0.029,0.029,"*"
+"3","RC","CK vs NPKS","bray",0.956,0.007,0.0105,"*"
+"4","CC","NPK vs CK","bray",0.972,0.008,0.009,"**"
+"5","CC","NPK vs NPKS","bray",0.652,0.007,0.009,"**"
+"6","CC","CK vs NPKS","bray",0.988,0.009,0.009,"**"

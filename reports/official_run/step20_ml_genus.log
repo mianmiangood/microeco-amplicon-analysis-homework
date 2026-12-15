@@ -1,0 +1,296 @@
+STEP: Rcode\Step20_ML_Classifi_Genus.R 
+WORKING DIRECTORY: C:/microeco_runtime/protocol_run 
+STARTED: 2026-12-15 19:57:45 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(magrittr)
+
+> output_dir <- "Output/1.Amplicon/Stage7_Machine_learning"
+
+> if (!dir.exists(output_dir)) {
++     dir.create(output_dir, recursive = TRUE)
++ }
+
+> input_path <- "Output/1.Amplicon/Stage2_amplicon_microtable/amplicon_16S_microtable.RData"
+
+> if (!file.exists(input_path)) {
++     stop("Please first run the scripts in Stage2 !")
++ }
+
+> load(input_path)
+
+> set.seed(123)
+
+> tmp_microtable <- clone(amplicon_16S_microtable)
+
+> tmp_microtable$cal_abund(rel = TRUE)
+
+> taxa_level <- "Genus"
+
+> y_response <- "Cropping"
+
+> t1 <- trans_classifier$new(dataset = tmp_microtable, 
++     y.response = y_response, x.predictors = taxa_level)
+
+> t1$cal_split(prop.train = 3/4)
+
+> write.csv(t1$data_train, file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_split_data_train.csv")))
+
+> write.csv(t1$data_test, file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_split_data_test.csv")))
+
+> t1$cal_feature_sel(boruta.maxRuns = 300, boruta.pValue = 0.05)
+
+> write.csv(t1$data_train, file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_featuresel_boruta_traindata.csv")))
+
+> t1$set_trainControl()
+
+> t1$cal_train(method = "rf")
+
+> t1$cal_predict()
+
+> save(t1, file = file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_train_predict.RData")))
+
+> g1 <- t1$plot_confusionMatrix()
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_confusionMatrix.png")), 
++     g1, base_aspect_ratio = 1.5, dpi = 300, base_height = 6)
+
+> t1$cal_ROC(input = "train")
+
+> write.csv(t1$res_ROC$res_roc, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_ROC_train.csv")))
+
+> write.csv(t1$res_ROC$res_pr, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_PR_train.csv")))
+
+> g1 <- t1$plot_ROC()
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_ROC_train.png")), 
++     g1, base_aspect_ratio = 1.1, dpi = 300, base_height = 6)
+
+> g1 <- t1$plot_ROC(plot_type = "PR")
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_PR_train.png")), 
++     g1, base_aspect_ratio = 1.1, dpi = 300, base_height = 6)
+
+> t1$cal_ROC(input = "pred")
+
+> write.csv(t1$res_ROC$res_roc, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_ROC_pred.csv")))
+
+> write.csv(t1$res_ROC$res_pr, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_PR_pred.csv")))
+
+> g1 <- t1$plot_ROC()
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_ROC_pred.png")), 
++     g1, base_aspect_ratio = 1.1, dpi = 300, base_height = 6)
+
+> g1 <- t1$plot_ROC(plot_type = "PR")
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_PR_pred.png")), g1, 
++     base_aspect_ratio = 1.1, dpi = 300, base_height = 6)
+
+> t1$cal_feature_imp(scale = TRUE)
+
+> write.csv(t1$res_feature_imp, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_feature_importance.csv")))
+
+> g1 <- t1$plot_feature_imp(coord_flip = FALSE, colour = "red", 
++     fill = "red", width = 0.6) + ylab("MeanDecreaseGini")
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_feature_importance.png")), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 6)
+
+> t1$cal_feature_imp(rf_feature_sig = TRUE)
+
+> write.csv(t1$res_feature_imp, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_feature_importance_withsig.csv")))
+
+> g1 <- t1$plot_feature_imp(rf_sig_show = "MeanDecreaseGini", 
++     show_sig_group = TRUE, coord_flip = FALSE, width = 0.6, add_sig = TRUE, 
++     group_aggre = FALSE)
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_feature_importance_withsig_gini.png")), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 6)
+
+> g1 <- t1$plot_feature_imp(rf_sig_show = "MeanDecreaseAccuracy", 
++     show_sig_group = TRUE, coord_flip = FALSE, width = 0.6, add_sig = TRUE, 
++     group_aggre = FALSE)
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_feature_importance_withsig_accuracy.png")), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 6)
+
+> y_response <- "Fertilization"
+
+> t1 <- trans_classifier$new(dataset = tmp_microtable, 
++     y.response = y_response, x.predictors = taxa_level)
+
+> t1$cal_split(prop.train = 3/4)
+
+> write.csv(t1$data_train, file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_split_data_train.csv")))
+
+> write.csv(t1$data_test, file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_split_data_test.csv")))
+
+> t1$cal_feature_sel(boruta.maxRuns = 300, boruta.pValue = 0.05)
+
+> write.csv(t1$data_feature, file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_featuresel_boruta_featuredata.csv")))
+
+> t1$set_trainControl()
+
+> t1$cal_train(method = "rf")
+
+> t1$cal_predict()
+
+> save(t1, file = file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_train_predict.RData")))
+
+> g1 <- t1$plot_confusionMatrix()
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_confusionMatrix.png")), 
++     g1, base_aspect_ratio = 1.5, dpi = 300, base_height = 6)
+
+> t1$cal_ROC(input = "train")
+
+> write.csv(t1$res_ROC$res_roc, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_ROC_train.csv")))
+
+> write.csv(t1$res_ROC$res_pr, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_PR_train.csv")))
+
+> g1 <- t1$plot_ROC()
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_ROC_train.png")), 
++     g1, base_aspect_ratio = 1.1, dpi = 300, base_height = 6)
+
+> g1 <- t1$plot_ROC(plot_type = "PR")
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_PR_train.png")), 
++     g1, base_aspect_ratio = 1.1, dpi = 300, base_height = 6)
+
+> t1$cal_ROC(input = "pred")
+
+> write.csv(t1$res_ROC$res_roc, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_ROC_pred.csv")))
+
+> write.csv(t1$res_ROC$res_pr, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_PR_pred.csv")))
+
+> g1 <- t1$plot_ROC()
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_ROC_pred.png")), 
++     g1, base_aspect_ratio = 1.1, dpi = 300, base_height = 6)
+
+> g1 <- t1$plot_ROC(plot_type = "PR")
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_PR_pred.png")), g1, 
++     base_aspect_ratio = 1.1, dpi = 300, base_height = 6)
+
+> t1$cal_feature_imp(scale = TRUE)
+
+> write.csv(t1$res_feature_imp, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_feature_importance.csv")))
+
+> g1 <- t1$plot_feature_imp(coord_flip = FALSE, colour = "red", 
++     fill = "red", width = 0.6) + ylab("MeanDecreaseGini")
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_feature_importance.png")), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 6)
+
+> t1$cal_feature_imp(rf_feature_sig = TRUE)
+
+> write.csv(t1$res_feature_imp, file.path(output_dir, 
++     paste0("Classification_", taxa_level, "_", y_response, "_model_rf_feature_importance_withsig.csv")))
+
+> g1 <- t1$plot_feature_imp(rf_sig_show = "MeanDecreaseGini", 
++     show_sig_group = TRUE, coord_flip = FALSE, width = 0.6, add_sig = TRUE, 
++     group_aggre = FALSE)
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_feature_importance_withsig_gini.png")), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 6)
+
+> g1 <- t1$plot_feature_imp(rf_sig_show = "MeanDecreaseAccuracy", 
++     show_sig_group = TRUE, coord_flip = FALSE, width = 0.6, add_sig = TRUE, 
++     group_aggre = FALSE)
+
+> cowplot::save_plot(file.path(output_dir, paste0("Classification_", 
++     taxa_level, "_", y_response, "_model_rf_feature_importance_withsig_accuracy.png")), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 6)
+
+
+FINISHED: 2026-12-15 19:59:11 
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] caret_7.1-0    lattice_0.23-1 magrittr_2.0.5 microeco_2.5.0 ggplot2_4.0.5 
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.1     timeDate_4052.112    dplyr_1.2.1         
+ [4] farver_2.1.2         Biostrings_2.82.0    S7_1.0.1            
+ [7] digest_0.6.39        rpart_4.1.27         rfPermute_2.5.6     
+[10] timechange_0.4.0     lifecycle_1.0.5      cluster_2.1.8.3     
+[13] yardstick_1.5.0      survival_3.8-12      compiler_4.6.2      
+[16] rlang_1.3.0          tools_4.6.2          igraph_2.3.4        
+[19] Boruta_10.0.0        data.table_1.18.6.1  labeling_0.4.3      
+[22] plyr_1.8.9           RColorBrewer_1.1-3   withr_3.0.3         
+[25] purrr_1.2.2          BiocGenerics_0.60.1  nnet_7.3-21         
+[28] grid_4.6.2           stats4_4.6.2         future_1.83.0       
+[31] globals_0.20.0       scales_1.4.0         iterators_1.0.14    
+[34] MASS_7.3-66          cli_3.6.6            vegan_2.7-8         
+[37] crayon_1.5.3         generics_0.1.4       future.apply_1.21.0 
+[40] reshape2_1.4.5       ape_5.8-1            stringr_1.6.0       
+[43] splines_4.6.2        parallel_4.6.2       XVector_0.54.0      
+[46] vctrs_0.7.4          boot_1.3-32          hardhat_1.4.4       
+[49] Matrix_1.7-6         swfscMisc_1.7.6      IRanges_2.48.0      
+[52] S4Vectors_0.52.1     listenv_1.1.0        foreach_1.5.2       
+[55] gower_1.0.2          tidyr_1.3.2          recipes_1.4.0       
+[58] glue_1.8.1           parallelly_1.50.0    codetools_0.2-20    
+[61] cowplot_1.2.0        rsample_1.3.2        lubridate_1.9.5     
+[64] stringi_1.8.9        gtable_0.3.6         tibble_3.3.1        
+[67] furrr_0.4.0          pillar_1.11.1        multiROC_1.1.1      
+[70] Seqinfo_1.4.0        ipred_0.9-16         randomForest_4.7-1.2
+[73] lava_1.11            R6_2.6.1             fru_1.0.1           
+[76] class_7.3-24         Rcpp_1.1.2           gridExtra_2.3.1     
+[79] nlme_3.1-171         prodlim_2026.03.11   permute_0.10-1      
+[82] mgcv_1.9-4           zoo_1.9-1            pkgconfig_2.0.3     

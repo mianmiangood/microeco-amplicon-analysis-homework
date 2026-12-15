@@ -1,0 +1,27 @@
+R: R version 4.6.2 (2026-10-29 ucrt) 
+Platform: x86_64-w64-mingw32 
+microeco: 2.5.0 
+file2meco: 0.9.1 
+Protocol commit: a24f82eec6e4812fdfe86281f32da4b506621008
+Tutorial commit: see reports/source_commits.txt
+
+Session info:
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.2 tools_4.6.2   

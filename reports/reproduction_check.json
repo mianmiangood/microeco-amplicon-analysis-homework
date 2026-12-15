@@ -1,0 +1,210 @@
+{
+  "official_repository": "https://github.com/ChiLiubio/microeco_protocol_v1",
+  "protocol_commit": "a24f82eec6e4812fdfe86281f32da4b506621008",
+  "included_amplicon_steps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    19,
+    20,
+    21,
+    22
+  ],
+  "direct_success_steps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    19,
+    20,
+    21,
+    22
+  ],
+  "step12": {
+    "official_direct_run_completed": false,
+    "failure_stage": "MaAsLin3 Fertilization optional per-feature PNG",
+    "recovery_completed": true,
+    "recovery_changed_analysis": false
+  },
+  "direct_log_finished": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "13": true,
+    "14": true,
+    "15": true,
+    "19": true,
+    "20": true,
+    "21": true,
+    "22": true
+  },
+  "log_status": {
+    "step02_import.log": {
+      "finished_marker": true,
+      "bytes": 4974
+    },
+    "step03_preprocess.log": {
+      "finished_marker": true,
+      "bytes": 3114
+    },
+    "step04_normalization.log": {
+      "finished_marker": true,
+      "bytes": 5196
+    },
+    "step05_coretaxa_calc.log": {
+      "finished_marker": true,
+      "bytes": 3392
+    },
+    "step06_coretaxa_intersection.log": {
+      "finished_marker": true,
+      "bytes": 4122
+    },
+    "step07_alpha_calc.log": {
+      "finished_marker": true,
+      "bytes": 3157
+    },
+    "step08_alpha_diff.log": {
+      "finished_marker": true,
+      "bytes": 11127
+    },
+    "step09_alpha_envcor.log": {
+      "finished_marker": true,
+      "bytes": 2756
+    },
+    "step10_beta_noenv.log": {
+      "finished_marker": true,
+      "bytes": 15232
+    },
+    "step11_beta_env.log": {
+      "finished_marker": true,
+      "bytes": 10990
+    },
+    "step12_diff_asv.log": {
+      "finished_marker": false,
+      "bytes": 711617
+    },
+    "step12b_recovery.log": {
+      "finished_marker": true,
+      "bytes": 357490
+    },
+    "step13_diff_method_compare.log": {
+      "finished_marker": true,
+      "bytes": 7425
+    },
+    "step14_diff_highlevel.log": {
+      "finished_marker": true,
+      "bytes": 14020
+    },
+    "step15_diff_env_cor.log": {
+      "finished_marker": true,
+      "bytes": 5700
+    },
+    "step19_ml_asv.log": {
+      "finished_marker": true,
+      "bytes": 7308
+    },
+    "step20_ml_genus.log": {
+      "finished_marker": true,
+      "bytes": 11851
+    },
+    "step21_ml_multimodel.log": {
+      "finished_marker": true,
+      "bytes": 4711
+    },
+    "step22_ml_regression.log": {
+      "finished_marker": true,
+      "bytes": 4628
+    }
+  },
+  "static_expected_count": 137,
+  "static_present_count": 137,
+  "static_missing": [],
+  "static_missing_sources": {},
+  "dynamic_family_counts": {
+    "Stage2_normalized_RData": 12,
+    "Stage7_classification_ASV_outputs": 17,
+    "Stage7_classification_Genus_Cropping_outputs": 18,
+    "Stage7_classification_Genus_Fertilization_outputs": 18,
+    "Stage7_regression_pH_outputs": 6
+  },
+  "stage_file_type_counts": {
+    "Stage2_amplicon_microtable": {
+      "rdata": 12
+    },
+    "Stage3_coremicrobiome": {
+      "csv": 3,
+      "png": 2,
+      "rdata": 3
+    },
+    "Stage4_AlphaDiversity": {
+      "csv": 15,
+      "png": 15,
+      "rdata": 1
+    },
+    "Stage5_BetaDiversity": {
+      "csv": 40,
+      "png": 15,
+      "txt": 4
+    },
+    "Stage6_Diff_abund": {
+      "csv": 40,
+      "png": 13,
+      "rdata": 11
+    },
+    "Stage7_Machine_learning": {
+      "csv": 31,
+      "png": 27,
+      "rdata": 4
+    }
+  },
+  "total_output_files": 236,
+  "package_versions": {
+    "microeco": "2.5.0",
+    "file2meco": "0.9.1",
+    "ggplot2": "4.0.5",
+    "lme4": "2.1-0",
+    "glmmTMB": "1.1.15.2",
+    "maaslin3": "1.6.0",
+    "randomForest": "4.7-1.2",
+    "caret": "7.1-0",
+    "Boruta": "10.0.0",
+    "kernlab": "0.9-33",
+    "multiROC": "1.1.1"
+  },
+  "requirements_from_official_readme": {
+    "R_minimum": "4.4.0",
+    "microeco_minimum": "2.4.0",
+    "file2meco_minimum": "0.9.0",
+    "run_R": "4.6.2",
+    "run_microeco": "2.5.0",
+    "run_file2meco": "0.9.1"
+  },
+  "scope_note": "Steps 2-15 and 19-22 cover the empirical amplicon workflow. Steps 16-18 are a simulation benchmark of DA methods; steps 23-31 are metagenome/metabolome analyses and are outside this amplicon run."
+}

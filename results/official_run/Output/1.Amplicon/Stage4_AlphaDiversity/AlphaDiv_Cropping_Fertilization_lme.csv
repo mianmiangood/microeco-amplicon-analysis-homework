@@ -1,0 +1,82 @@
+"","Method","Measure","Factors","R2","Estimate","Std.Error","P.unadj","Significance"
+"1","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","Model","Conditional R2: 0.923109265631041; Marginal R2: 0.00154162812493791",NA,NA,NA,NA
+"2","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","Cropping",NA,NA,NA,0.357820218674966,"ns"
+"3","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","Fertilization",NA,NA,NA,0.629891573649868,"ns"
+"4","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","<none>",NA,NA,NA,NA,NA
+"5","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","(1 | Compartment)",NA,NA,NA,3.62681814099115e-41,"***"
+"6","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","(Intercept)",NA,1532.70000000017,579.4818940139,0.116142298961215,"ns"
+"7","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","CroppingRC",NA,56.2,60.7827425044725,0.357820218674966,"ns"
+"8","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","FertilizationNPK",NA,-63.3999999999984,74.4433521514682,0.396827487356816,"ns"
+"9","lme formula for Cropping+Fertilization+(1|Compartment)","Observed","FertilizationNPKS",NA,-60.8333333333317,74.4433521514682,0.416139482338229,"ns"
+"10","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","Model","Conditional R2: 0.900265575379412; Marginal R2: 0.00141983484220054",NA,NA,NA,NA
+"11","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","Cropping",NA,NA,NA,0.335254807603981,"ns"
+"12","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","Fertilization",NA,NA,NA,0.849108402523592,"ns"
+"13","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","<none>",NA,NA,NA,NA,NA
+"14","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","(1 | Compartment)",NA,NA,NA,1.37997576585193e-36,"***"
+"15","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","(Intercept)",NA,1695.52447982813,651.144544583573,0.118577978958179,"ns"
+"16","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","CroppingRC",NA,76.1950448373038,78.6208427957111,0.335254807603981,"ns"
+"17","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","FertilizationNPK",NA,-50.5271238625225,96.2904739985315,0.601148540732015,"ns"
+"18","lme formula for Cropping+Fertilization+(1|Compartment)","Chao1","FertilizationNPKS",NA,-44.3571965521064,96.2904739985315,0.64623276856197,"ns"
+"19","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","Model","Conditional R2: 0.901145384289857; Marginal R2: 0.00151017447329818",NA,NA,NA,NA
+"20","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","Cropping",NA,NA,NA,0.321118725785256,"ns"
+"21","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","Fertilization",NA,NA,NA,0.834131459090821,"ns"
+"22","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","<none>",NA,NA,NA,NA,NA
+"23","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","(1 | Compartment)",NA,NA,NA,9.68579851617313e-37,"***"
+"24","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","(Intercept)",NA,1685.61130964174,646.487725943842,0.118341870280613,"ns"
+"25","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","CroppingRC",NA,77.5338555446373,77.6848887095812,0.321118725785256,"ns"
+"26","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","FertilizationNPK",NA,-47.8080561141031,95.1441690316859,0.61664460202123,"ns"
+"27","lme formula for Cropping+Fertilization+(1|Compartment)","ACE","FertilizationNPKS",NA,-51.3593273283711,95.1441690316859,0.590759484858368,"ns"
+"28","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","Model","Conditional R2: 0.941551484556233; Marginal R2: 0.00734484367676721",NA,NA,NA,NA
+"29","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","Cropping",NA,NA,NA,0.501657033670583,"ns"
+"30","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","Fertilization",NA,NA,NA,0.00641954728001728,"**"
+"31","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","<none>",NA,NA,NA,NA,NA
+"32","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","(1 | Compartment)",NA,NA,NA,6.1621288486327e-46,"***"
+"33","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","(Intercept)",NA,5.40795516538575,1.25407600352616,0.0486999046670963,"*"
+"34","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","CroppingRC",NA,0.0769712525350042,0.11406556833088,0.501657033670583,"ns"
+"35","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","FertilizationNPK",NA,0.217854181901894,0.139701219815612,0.122654637466868,"ns"
+"36","lme formula for Cropping+Fertilization+(1|Compartment)","Shannon","FertilizationNPKS",NA,-0.239561168125123,0.139701219815612,0.0900671155050644,"ns"
+"37","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","Model","Conditional R2: 0.740099039263017; Marginal R2: 0.0479105554713026",NA,NA,NA,NA
+"38","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","Cropping",NA,NA,NA,0.466492501542712,"ns"
+"39","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","Fertilization",NA,NA,NA,0.000696989726689881,"***"
+"40","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","<none>",NA,NA,NA,NA,NA
+"41","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","(1 | Compartment)",NA,NA,NA,1.72870934177796e-19,"***"
+"42","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","(Intercept)",NA,0.893927357722165,0.0835133121336952,0.00665641256699482,"**"
+"43","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","CroppingRC",NA,0.0133395162222225,0.0182351368896607,0.466492501542712,"ns"
+"44","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","FertilizationNPK",NA,0.0581747901666673,0.0223333903847355,0.0108692451355068,"*"
+"45","lme formula for Cropping+Fertilization+(1|Compartment)","Simpson","FertilizationNPKS",NA,-0.0292133546666658,0.0223333903847355,0.194422157873601,"ns"
+"46","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","Model","Conditional R2: 0.911031923581559; Marginal R2: 0.00353598915413477",NA,NA,NA,NA
+"47","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","Cropping",NA,NA,NA,0.787469600009713,"ns"
+"48","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","Fertilization",NA,NA,NA,0.183178783455292,"ns"
+"49","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","<none>",NA,NA,NA,NA,NA
+"50","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","(1 | Compartment)",NA,NA,NA,1.48032072807745e-38,"***"
+"51","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","(Intercept)",NA,230.128769072536,160.01634962144,0.284730388813363,"ns"
+"52","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","CroppingRC",NA,-4.91600014398395,18.1764228052792,0.787469600009713,"ns"
+"53","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","FertilizationNPK",NA,1.19293480507146,22.2614806110109,0.957391138782677,"ns"
+"54","lme formula for Cropping+Fertilization+(1|Compartment)","InvSimpson","FertilizationNPKS",NA,36.4639075678095,22.2614806110109,0.105166218494673,"ns"
+"55","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","Model","Conditional R2: 0.903296621601313; Marginal R2: 0.00179991442850476",NA,NA,NA,NA
+"56","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","Cropping",NA,NA,NA,0.2723506095554,"ns"
+"57","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","Fertilization",NA,NA,NA,0.804701800248601,"ns"
+"58","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","<none>",NA,NA,NA,NA,NA
+"59","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","(1 | Compartment)",NA,NA,NA,4.02967862661308e-37,"***"
+"60","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","(Intercept)",NA,415.87876844955,186.59558835198,0.152963576845238,"ns"
+"61","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","CroppingRC",NA,24.4824662754976,22.1577527903788,0.2723506095554,"ns"
+"62","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","FertilizationNPK",NA,-17.2794459955337,27.1375940915791,0.526029147950697,"ns"
+"63","lme formula for Cropping+Fertilization+(1|Compartment)","Fisher","FertilizationNPKS",NA,-12.7281024095762,27.1375940915791,0.640269643398913,"ns"
+"64","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","Model","Conditional R2: 0.909105604429572; Marginal R2: 0.0159393630795888",NA,NA,NA,NA
+"65","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","Cropping",NA,NA,NA,0.462160095653824,"ns"
+"66","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","Fertilization",NA,NA,NA,0.000981120303413577,"***"
+"67","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","<none>",NA,NA,NA,NA,NA
+"68","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","(1 | Compartment)",NA,NA,NA,5.85646956125626e-38,"***"
+"69","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","(Intercept)",NA,0.737577327190196,0.131040369485659,0.0288015458094862,"*"
+"70","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","CroppingRC",NA,0.0111997108566378,0.0151617820555926,0.462160095653824,"ns"
+"71","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","FertilizationNPK",NA,0.0424944293688267,0.0185693148137441,0.024624248015296,"*"
+"72","lme formula for Cropping+Fertilization+(1|Compartment)","Pielou","FertilizationNPKS",NA,-0.029159074552158,0.0185693148137441,0.12010877398282,"ns"
+"73","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","Model","Conditional R2: 0.746168665768946; Marginal R2: 0.00356614440261047",NA,NA,NA,NA
+"74","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","Cropping",NA,NA,NA,0.279245633848556,"ns"
+"75","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","Fertilization",NA,NA,NA,0.968348548423394,"ns"
+"76","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","<none>",NA,NA,NA,NA,NA
+"77","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","(1 | Compartment)",NA,NA,NA,1.27659019621014e-20,"***"
+"78","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","(Intercept)",NA,0.986872222222205,0.00564911772876847,1.76841685685835e-05,"***"
+"79","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","CroppingRC",NA,-0.00128444444444414,0.00117941537821452,0.279245633848556,"ns"
+"80","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","FertilizationNPK",NA,-0.000265000000001005,0.0014444829357086,0.854881839861366,"ns"
+"81","lme formula for Cropping+Fertilization+(1|Compartment)","Coverage","FertilizationNPKS",NA,-0.000351666666667825,0.0014444829357086,0.808246470647193,"ns"

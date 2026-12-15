@@ -1,0 +1,141 @@
+STEP: Rcode\Step15_Diffabund_Env_correlation.R 
+WORKING DIRECTORY: C:/microeco_runtime/protocol_run 
+STARTED: 2026-12-15 19:45:20 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(magrittr)
+
+> output_dir <- "./Output/1.Amplicon/Stage6_Diff_abund"
+
+> if (!dir.exists(output_dir)) {
++     dir.create(output_dir, recursive = TRUE)
++ }
+
+> input_path <- "./Output/1.Amplicon/Stage2_amplicon_microtable/amplicon_16S_microtable.RData"
+
+> if (!file.exists(input_path)) {
++     stop("Please first run the scripts in Stage2 !")
++ }
+
+> load(input_path)
+
+> tmp_microtable_rhizo <- clone(amplicon_16S_microtable)
+
+> tmp_microtable_rhizo$sample_table %<>% .[.$Compartment == 
++     "Rhizosphere", ]
+
+> tmp_microtable_rhizo$tidy_dataset()
+
+> tmp_microtable_rhizo$cal_abund(rel = TRUE)
+
+> formula <- "Cropping+Fertilization"
+
+> taxlevel <- "Genus"
+
+> tmp_transdiff <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = "glmm_beta", formula = formula, taxa_level = taxlevel, 
++     filter_thres = 0.002)
+
+> select_taxa <- tmp_transdiff$res_diff %>% .[!is.na(.$Estimate), 
++     ] %>% .[.$Factors != "(Intercept)", ] %>% .[grepl("*", .$Significance, 
++     fixed = TRUE), ] %>% .$Taxa %>% unique
+
+> select_taxa %<>% .[!grepl("\\d", .)]
+
+> tmp_transenv_rhizo <- trans_env$new(dataset = tmp_microtable_rhizo, 
++     env_cols = 7:19, standardize = TRUE)
+
+> tmp_transenv_rhizo$cal_cor(use_data = "other", p_adjust_method = "fdr", 
++     other_taxa = select_taxa)
+
+> write.csv(tmp_transenv_rhizo$res_cor, file.path(output_dir, 
++     "Diff_abund_env_cor_betareg.csv"))
+
+> g1 <- tmp_transenv_rhizo$plot_cor(cluster_ggplot = "both")
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_env_cor_cluster_betareg.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 8)
+
+> g1[[1]]
+
+> g1[[1]] <- g1[[1]] + ggplot2::scale_x_discrete(labels = c(NH4 = expression(NH[4]^"+" - 
++     N), NO3 = expression(NO[3]^"-" - N)))
+
+> g1
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_env_cor_cluster_betareg_newxaxistext.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 8)
+
+> tmp <- tmp_transdiff$res_diff %>% .[.$Taxa %in% select_taxa, 
++     ] %>% .[!.$Factors %in% c("(Intercept)"), ]
+
+> tmp_transdiff$res_diff <- tmp
+
+> write.csv(tmp_transdiff$res_diff, file.path(output_dir, 
++     "Diff_abund_diff_betareg.csv"))
+
+> g1 <- tmp_transdiff$plot_diff_bar(heatmap_cell = "Estimate", 
++     heatmap_lab_fill = "Betareg\nCoef", cluster_ggplot = "both")
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_diff_betareg.png"), 
++     g1, base_aspect_ratio = 1, dpi = 300, base_height = 8)
+
+
+FINISHED: 2026-12-15 19:45:52 
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] magrittr_2.0.5 microeco_2.5.0 ggplot2_4.0.5 
+
+loaded via a namespace (and not attached):
+ [1] ggiraph_0.9.9           tidyselect_1.2.1        glmmTMB_1.1.15.2       
+ [4] dplyr_1.2.1             farver_2.1.2            Biostrings_2.82.0      
+ [7] S7_1.0.1                fastmap_1.2.0           lazyeval_0.2.3         
+[10] fontquiver_0.2.1        digest_0.6.39           lifecycle_1.0.5        
+[13] cluster_2.1.8.3         tidytree_0.5.0          compiler_4.6.2         
+[16] rlang_1.3.0             tools_4.6.2             igraph_2.3.4           
+[19] data.table_1.18.6.1     labeling_0.4.3          htmlwidgets_1.6.4      
+[22] plyr_1.8.9              RColorBrewer_1.1-3      aplot_0.3.2            
+[25] abind_1.4-8             withr_3.0.3             purrr_1.2.2            
+[28] numDeriv_2016.8-1.1     BiocGenerics_0.60.1     grid_4.6.2             
+[31] stats4_4.6.2            gdtools_0.6.0           scales_1.4.0           
+[34] MASS_7.3-66             insight_1.7.0           cli_3.6.6              
+[37] vegan_2.7-8             crayon_1.5.3            treeio_1.38.0          
+[40] reformulas_0.4.4        generics_0.1.4          performance_0.20.0     
+[43] ggtree_4.4.0            reshape2_1.4.5          minqa_1.2.8            
+[46] ape_5.8-1               stringr_1.6.0           splines_4.6.2          
+[49] parallel_4.6.2          ggplotify_0.1.4         XVector_0.54.0         
+[52] vctrs_0.7.4             yulab.utils_0.2.7       boot_1.3-32            
+[55] Matrix_1.7-6            sandwich_3.1-3          jsonlite_2.0.0         
+[58] fontBitstreamVera_0.1.1 carData_3.0-6           car_3.1-5              
+[61] gridGraphics_0.5-1      IRanges_2.48.0          patchwork_1.3.2        
+[64] S4Vectors_0.52.1        Formula_1.2-6           RTMB_3.0               
+[67] systemfonts_1.3.6       tidyr_1.3.2             treelayout_0.1.2       
+[70] glue_1.8.1              nloptr_2.2.1            codetools_0.2-20       
+[73] cowplot_1.2.0           stringi_1.8.9           gtable_0.3.6           
+[76] lme4_2.1-0              tibble_3.3.1            pillar_1.11.1          
+[79] htmltools_0.5.9         Seqinfo_1.4.0           R6_2.6.1               
+[82] TMB_1.9.27              Rdpack_2.6.6            lattice_0.23-1         
+[85] rbibutils_2.4.1         ggfun_0.2.3             fontLiberation_0.1.0   
+[88] Rcpp_1.1.2              nlme_3.1-171            permute_0.10-1         
+[91] mgcv_1.9-4              fs_2.1.0                zoo_1.9-1              
+[94] pkgconfig_2.0.3        

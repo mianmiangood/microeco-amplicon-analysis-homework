@@ -1,0 +1,367 @@
+STEP: Rcode\Step14_Diffabund_highlevel.R 
+WORKING DIRECTORY: C:/microeco_runtime/protocol_run 
+STARTED: 2026-12-15 19:46:37 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(magrittr)
+
+> library(ggplot2)
+
+> output_dir <- "./Output/1.Amplicon/Stage6_Diff_abund"
+
+> if (!dir.exists(output_dir)) {
++     dir.create(output_dir, recursive = TRUE)
++ }
+
+> input_path <- "./Output/1.Amplicon/Stage2_amplicon_microtable/amplicon_16S_microtable.RData"
+
+> if (!file.exists(input_path)) {
++     stop("Please first run the scripts in Stage2 !")
++ }
+
+> load(input_path)
+
+> tmp_microtable <- clone(amplicon_16S_microtable)
+
+> tmp_microtable$cal_abund(rel = TRUE)
+
+> tmp_microtable_rhizo <- clone(amplicon_16S_microtable)
+
+> tmp_microtable_rhizo$sample_table %<>% .[.$Compartment == 
++     "Rhizosphere", ]
+
+> tmp_microtable_rhizo$tidy_dataset()
+
+> tmp_microtable_rhizo$cal_abund(rel = TRUE)
+
+> group <- "Fertilization"
+
+> taxlevel <- "Genus"
+
+> method <- "lefse"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, group = group, taxa_level = taxlevel, filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_Genus_singlefactor_", 
++     method, ".csv")))
+
+> g1 <- tmp$plot_diff_bar(width = 0.7)
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_test_Genus_singlefactor_lefse_LDAbar.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> g1 <- tmp$plot_diff_abund(add_sig = TRUE)
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_test_Genus_singlefactor_lefse_abundsig.png"), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 7)
+
+> method <- "wilcox"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, group = group, taxa_level = taxlevel, transformation = "AST", 
++     filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_Genus_singlefactor_", 
++     method, ".csv")))
+
+> g1 <- tmp$plot_diff_abund(add_sig = TRUE)
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_test_Genus_singlefactor_wilcox_abundsig.png"), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 7)
+
+> method <- "anova"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, group = group, taxa_level = taxlevel, transformation = "AST", 
++     filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_Genus_singlefactor_", 
++     method, ".csv")))
+
+> g1 <- tmp$plot_diff_abund(add_sig = TRUE)
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_test_Genus_singlefactor_ANOVA_abundsig.png"), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 7)
+
+> method <- "KW_dunn"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, group = group, taxa_level = taxlevel, transformation = "AST", 
++     filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_Genus_singlefactor_", 
++     method, ".csv")))
+
+> g1 <- tmp$plot_diff_abund(add_sig = TRUE)
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_test_Genus_singlefactor_KWdunn_abundsig.png"), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 7)
+
+> method <- "glmm_beta"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, formula = group, taxa_level = taxlevel, 
++     filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_Genus_singlefactor_", 
++     method, ".csv")))
+
+> formula <- "Compartment+Cropping+Fertilization"
+
+> taxlevel <- "Genus"
+
+> method <- "anova"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable, method = method, 
++     formula = formula, taxa_level = taxlevel, transformation = "AST", 
++     filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_Genus_multifactor_", 
++     method, ".csv")))
+
+> method <- "lm"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable, method = method, 
++     formula = formula, taxa_level = taxlevel, transformation = "AST", 
++     filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_Genus_multifactor_", 
++     method, ".csv")))
+
+> method <- "glmm_beta"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable, method = method, 
++     formula = formula, taxa_level = taxlevel, filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_Genus_multifactor_", 
++     method, ".csv")))
+
+> tmp$res_diff %<>% .[.$Factors != "(Intercept)", ]
+
+> tmp$res_diff %<>% .[.$Factors != "Model", ]
+
+> tmp$res_diff %<>% .[.$Factors != "Compartment", ]
+
+> tmp$res_diff %<>% .[.$Factors != "Cropping", ]
+
+> tmp$res_diff %<>% .[.$Factors != "Fertilization", 
++     ]
+
+> tmp_sel <- c()
+
+> for (x in unique(tmp$res_diff$Taxa)) {
++     tmp_table <- tmp$res_diff[tmp$res_diff$Taxa == x, ]
++     tmp_table <- tmp_table[tmp_table$Factors %in% c("CroppingRC", 
++         "FertilizationNPK", "FertilizationNPKS"), ]
++     if (any(grepl("**", tmp_table$Significance, fixed = TRUE))) {
++         tmp_sel <- c(tmp_sel, x)
++     }
++     else {
++         next
++     }
++ }
+
+> tmp$res_diff %<>% .[tmp$res_diff$Taxa %in% tmp_sel, 
++     ]
+
+> tmp$res_diff$Factors %<>% gsub("CompartmentRhizosphere", 
++     "Compartment: Rhizosphere", .)
+
+> tmp$res_diff$Factors %<>% gsub("CompartmentEndophyte", 
++     "Compartment: Endophyte", .)
+
+> tmp$res_diff$Factors %<>% gsub("CroppingRC", "Cropping: RC", 
++     .)
+
+> tmp$res_diff$Factors %<>% gsub("FertilizationNPK", 
++     "Fertilization: NPK", .)
+
+> tmp$res_diff$Factors %<>% gsub("FertilizationNPKS", 
++     "Fertilization: NPKS", .)
+
+> tmp_sel <- tmp$res_diff$Taxa %>% grepl("\\d+", .)
+
+> tmp$res_diff %<>% .[!tmp_sel, ]
+
+> tmp$res_diff$Taxa %<>% gsub(".*g__", "", .)
+
+> tmp$res_diff$Taxa[tmp$res_diff$Taxa == "Allorhizobium-Neorhizobium-Pararhizobium-Rhizobium"] <- "Rhizobium"
+
+> tmp$res_diff$Taxa[tmp$res_diff$Taxa == "Burkholderia-Caballeronia-Paraburkholderia"] <- "Burkholderia"
+
+> g2 <- tmp$plot_diff_bar(heatmap_cell = "Estimate", 
++     heatmap_lab_fill = "Coef", xtext_angle = 30, xtext_size = 16, 
++     filter_feature = "", text_x_order = c("Compartment: Rhizosphere", 
++         "Compartment: Endophyte", "Cropping: RC", "Fertilization: NPK", 
++         "Fertilization: NPKS")) + theme(legend.position = "left")
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_test_Genus_multifactor_glmmbeta.png"), 
++     g2, base_aspect_ratio = 1.3, dpi = 300, base_height = 9)
+
+> group <- "Fertilization"
+
+> taxlevel <- "all"
+
+> method <- "lefse"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, group = group, taxa_level = taxlevel, alpha = 0.01, 
++     lefse_subgroup = NULL, filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_multitax_singlefactor_", 
++     method, ".csv")))
+
+> g1 <- tmp$plot_diff_bar(width = 0.7)
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_test_multitax_singlefactor_lefse_LDAbar.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> g1 <- tmp$plot_diff_cladogram(use_taxa_num = 100, 
++     use_feature_num = 30, clade_label_level = 5)
+
+> cowplot::save_plot(file.path(output_dir, "Diff_abund_test_multitax_singlefactor_lefse_cladogram.png"), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 9)
+
+> method <- "anova"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, group = group, taxa_level = taxlevel, transformation = "AST", 
++     filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_multitax_singlefactor_", 
++     method, ".csv")))
+
+> method <- "KW_dunn"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, group = group, taxa_level = taxlevel, transformation = "AST", 
++     filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_multitax_singlefactor_", 
++     method, ".csv")))
+
+> formula <- "Cropping+Fertilization"
+
+> taxlevel <- "all"
+
+> method <- "anova"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, formula = formula, taxa_level = taxlevel, 
++     transformation = "AST", filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_multitax_multifactor_", 
++     method, ".csv")))
+
+> method <- "lm"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, formula = formula, taxa_level = taxlevel, 
++     transformation = "AST", filter_thres = 0.001)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_multitax_multifactor_", 
++     method, ".csv")))
+
+> method <- "glmm_beta"
+
+> tmp <- trans_diff$new(dataset = tmp_microtable_rhizo, 
++     method = method, formula = formula, taxa_level = taxlevel, 
++     filter_thres = 0.005)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_multitax_multifactor_", 
++     method, ".csv")))
+
+> formula <- "Cropping + Fertilization + (1|Compartment)"
+
+> taxlevel <- "Genus"
+
+> method <- "lme"
+
+> tmp <- trans_diff$new(dataset = amplicon_16S_microtable, 
++     method = method, formula = formula, taxa_level = taxlevel, 
++     transformation = "AST", filter_thres = 0.005)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_mixedeff_Genus_", 
++     method, ".csv")))
+
+> method <- "glmm_beta"
+
+> tmp <- trans_diff$new(dataset = amplicon_16S_microtable, 
++     method = method, formula = formula, taxa_level = taxlevel, 
++     filter_thres = 0.005)
+
+> write.csv(tmp$res_diff, file.path(output_dir, paste0("Diff_abund_test_mixedeff_Genus_", 
++     method, ".csv")))
+
+
+FINISHED: 2026-12-15 19:51:43 
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] agricolae_1.3-8 magrittr_2.0.5  microeco_2.5.0  ggplot2_4.0.5  
+
+loaded via a namespace (and not attached):
+  [1] libcoin_1.0-13          RColorBrewer_1.1-3      jsonlite_2.0.0         
+  [4] rstudioapi_0.19.0       dunn.test_1.4.3         TH.data_1.1-5          
+  [7] modeltools_0.2-25       farver_2.1.2            nloptr_2.2.1           
+ [10] fs_2.1.0                vctrs_0.7.4             minqa_1.2.8            
+ [13] ggtree_4.4.0            rstatix_1.1.0           htmltools_0.5.9        
+ [16] forcats_1.0.1           haven_2.6.0             broom_1.0.13           
+ [19] cellranger_1.1.0        Formula_1.2-6           gridGraphics_0.5-1     
+ [22] FSA_0.10.2              htmlwidgets_1.6.4       plyr_1.8.9             
+ [25] sandwich_3.1-3          rootSolve_1.8.2.4       zoo_1.9-1              
+ [28] TMB_1.9.27              igraph_2.3.4            lifecycle_1.0.5        
+ [31] pkgconfig_2.0.3         fastmap_1.2.0           Matrix_1.7-6           
+ [34] R6_2.6.1                rbibutils_2.4.1         treelayout_0.1.2       
+ [37] digest_0.6.39           Exact_3.3               numDeriv_2016.8-1.1    
+ [40] aplot_0.3.2             patchwork_1.3.2         S4Vectors_0.52.1       
+ [43] ggpubr_1.0.0            vegan_2.7-8             labeling_0.4.3         
+ [46] httr_1.4.9              abind_1.4-8             mgcv_1.9-4             
+ [49] compiler_4.6.2          proxy_0.4-29            fontquiver_0.2.1       
+ [52] withr_3.0.3             S7_1.0.1                backports_1.5.1        
+ [55] carData_3.0-6           performance_0.20.0      ggsignif_0.6.4         
+ [58] MASS_7.3-66             rcompanion_2.5.4        permute_0.10-1         
+ [61] gld_2.6.8               tools_4.6.2             lmtest_0.9-40          
+ [64] ape_5.8-1               glue_1.8.1              nlme_3.1-171           
+ [67] grid_4.6.2              cluster_2.1.8.3         reshape2_1.4.5         
+ [70] generics_0.1.4          glmmTMB_1.1.15.2        gtable_0.3.6           
+ [73] nortest_1.0-4           tzdb_0.5.0              class_7.3-24           
+ [76] tidyr_1.3.2             data.table_1.18.6.1     lmom_3.3               
+ [79] hms_1.1.4               car_3.1-5               coin_1.4-6             
+ [82] XVector_0.54.0          BiocGenerics_0.60.1     pillar_1.11.1          
+ [85] stringr_1.6.0           yulab.utils_0.2.7       splines_4.6.2          
+ [88] dplyr_1.2.1             treeio_1.38.0           lattice_0.23-1         
+ [91] survival_3.8-12         tidyselect_1.2.1        fontLiberation_0.1.0   
+ [94] Biostrings_2.82.0       RTMB_3.0                fontBitstreamVera_0.1.1
+ [97] reformulas_0.4.4        IRanges_2.48.0          Seqinfo_1.4.0          
+[100] stats4_4.6.2            expm_1.0-1              matrixStats_1.5.0      
+[103] stringi_1.8.9           lazyeval_0.2.3          ggfun_0.2.3            
+[106] boot_1.3-32             codetools_0.2-20        gdtools_0.6.0          
+[109] tibble_3.3.1            multcompView_0.1-12     ggplotify_0.1.4        
+[112] cli_3.6.6               systemfonts_1.3.6       DescTools_0.99.60      
+[115] Rdpack_2.6.6            Rcpp_1.1.2              readxl_1.6.0           
+[118] parallel_4.6.2          readr_2.2.0             lme4_2.1-0             
+[121] mvtnorm_1.5-0           tidytree_0.5.0          lmerTest_3.2-1         
+[124] ggiraph_0.9.9           scales_1.4.0            e1071_1.7-17           
+[127] insight_1.7.0           purrr_1.2.2             crayon_1.5.3           
+[130] rlang_1.3.0             cowplot_1.2.0           multcomp_1.4-32        

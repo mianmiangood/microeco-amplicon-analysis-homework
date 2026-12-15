@@ -1,0 +1,73 @@
+"","Method","Measure","Factors","R2","Estimate","Std.Error","P.unadj","Significance"
+"1","lm formula for Cropping+Fertilization","Observed","Model","R2: 0.426484280993769; adjusted R2: 0.360309390339203",NA,NA,NA,NA
+"2","lm formula for Cropping+Fertilization","Observed","Cropping",NA,NA,NA,0.56146738068583,"ns"
+"3","lm formula for Cropping+Fertilization","Observed","Fertilization",NA,NA,NA,0.000802311686792707,"***"
+"4","lm formula for Cropping+Fertilization","Observed","Residuals",NA,NA,NA,NA,NA
+"5","lm formula for Cropping+Fertilization","Observed","(Intercept)",NA,484.6,44.5420112840762,3.56170011721407e-11,"***"
+"6","lm formula for Cropping+Fertilization","Observed","CroppingRC",NA,-26.2,44.5420112840762,0.561467380685829,"ns"
+"7","lm formula for Cropping+Fertilization","Observed","FertilizationNPK",NA,66.1,54.5525998816386,0.236534417570661,"ns"
+"8","lm formula for Cropping+Fertilization","Observed","FertilizationNPKS",NA,-164.7,54.5525998816386,0.00561843165183421,"**"
+"9","lm formula for Cropping+Fertilization","Chao1","Model","R2: 0.350800780874554; adjusted R2: 0.275893178667772",NA,NA,NA,NA
+"10","lm formula for Cropping+Fertilization","Chao1","Cropping",NA,NA,NA,0.374017005572554,"ns"
+"11","lm formula for Cropping+Fertilization","Chao1","Fertilization",NA,NA,NA,0.00475827260688656,"**"
+"12","lm formula for Cropping+Fertilization","Chao1","Residuals",NA,NA,NA,NA,NA
+"13","lm formula for Cropping+Fertilization","Chao1","(Intercept)",NA,566.767202526206,54.2032933502051,8.30460587453998e-11,"***"
+"14","lm formula for Cropping+Fertilization","Chao1","CroppingRC",NA,-49.0288118159686,54.2032933502051,0.374017005572553,"ns"
+"15","lm formula for Cropping+Fertilization","Chao1","FertilizationNPK",NA,50.8287108789393,66.3852055431975,0.450771994627157,"ns"
+"16","lm formula for Cropping+Fertilization","Chao1","FertilizationNPKS",NA,-179.022827228419,66.3852055431975,0.0121229357095308,"*"
+"17","lm formula for Cropping+Fertilization","ACE","Model","R2: 0.370714735863783; adjusted R2: 0.298104897694219",NA,NA,NA,NA
+"18","lm formula for Cropping+Fertilization","ACE","Cropping",NA,NA,NA,0.342735848494994,"ns"
+"19","lm formula for Cropping+Fertilization","ACE","Fertilization",NA,NA,NA,0.00326669448238244,"**"
+"20","lm formula for Cropping+Fertilization","ACE","Residuals",NA,NA,NA,NA,NA
+"21","lm formula for Cropping+Fertilization","ACE","(Intercept)",NA,566.527687400309,52.878415964587,4.94973240909445e-11,"***"
+"22","lm formula for Cropping+Fertilization","ACE","CroppingRC",NA,-51.1029982478817,52.878415964587,0.342735848494994,"ns"
+"23","lm formula for Cropping+Fertilization","ACE","FertilizationNPK",NA,53.801077079185,64.7625687599391,0.413682550750545,"ns"
+"24","lm formula for Cropping+Fertilization","ACE","FertilizationNPKS",NA,-180.63750806372,64.7625687599391,0.00975462004307464,"**"
+"25","lm formula for Cropping+Fertilization","Shannon","Model","R2: 0.636170458346222; adjusted R2: 0.59419012661694",NA,NA,NA,NA
+"26","lm formula for Cropping+Fertilization","Shannon","Cropping",NA,NA,NA,0.233695384390188,"ns"
+"27","lm formula for Cropping+Fertilization","Shannon","Fertilization",NA,NA,NA,2.57251669138233e-06,"***"
+"28","lm formula for Cropping+Fertilization","Shannon","Residuals",NA,NA,NA,NA,NA
+"29","lm formula for Cropping+Fertilization","Shannon","(Intercept)",NA,2.76002655197873,0.203642348744055,2.69738104924703e-13,"***"
+"30","lm formula for Cropping+Fertilization","Shannon","CroppingRC",NA,0.248291003103807,0.203642348744055,0.233695384390189,"ns"
+"31","lm formula for Cropping+Fertilization","Shannon","FertilizationNPK",NA,0.962636281196895,0.249409922222418,0.000673429659677557,"***"
+"32","lm formula for Cropping+Fertilization","Shannon","FertilizationNPKS",NA,-0.683426080670443,0.249409922222418,0.0109502798259987,"*"
+"33","lm formula for Cropping+Fertilization","Simpson","Model","R2: 0.497038148058782; adjusted R2: 0.439004088219411",NA,NA,NA,NA
+"34","lm formula for Cropping+Fertilization","Simpson","Cropping",NA,NA,NA,0.354306581322568,"ns"
+"35","lm formula for Cropping+Fertilization","Simpson","Fertilization",NA,NA,NA,0.000165175082659029,"***"
+"36","lm formula for Cropping+Fertilization","Simpson","Residuals",NA,NA,NA,NA,NA
+"37","lm formula for Cropping+Fertilization","Simpson","(Intercept)",NA,0.698654158,0.0437864376861599,6.01854594407601e-15,"***"
+"38","lm formula for Cropping+Fertilization","Simpson","CroppingRC",NA,0.0412954079999999,0.0437864376861599,0.354306581322569,"ns"
+"39","lm formula for Cropping+Fertilization","Simpson","FertilizationNPK",NA,0.172086197,0.0536272149926317,0.00352380806964115,"**"
+"40","lm formula for Cropping+Fertilization","Simpson","FertilizationNPKS",NA,-0.090847885,0.0536272149926317,0.102201363871173,"ns"
+"41","lm formula for Cropping+Fertilization","InvSimpson","Model","R2: 0.439199345317316; adjusted R2: 0.374491577469314",NA,NA,NA,NA
+"42","lm formula for Cropping+Fertilization","InvSimpson","Cropping",NA,NA,NA,0.625336057300305,"ns"
+"43","lm formula for Cropping+Fertilization","InvSimpson","Fertilization",NA,NA,NA,0.000581202434287333,"***"
+"44","lm formula for Cropping+Fertilization","InvSimpson","Residuals",NA,NA,NA,NA,NA
+"45","lm formula for Cropping+Fertilization","InvSimpson","(Intercept)",NA,5.10271303426641,1.84123926125117,0.0101754226125349,"*"
+"46","lm formula for Cropping+Fertilization","InvSimpson","CroppingRC",NA,-0.909883852192093,1.84123926125117,0.625336057300305,"ns"
+"47","lm formula for Cropping+Fertilization","InvSimpson","FertilizationNPK",NA,7.89126251054231,2.25504834222221,0.00169890201218637,"**"
+"48","lm formula for Cropping+Fertilization","InvSimpson","FertilizationNPKS",NA,-1.53387461848525,2.25504834222221,0.5023927777214,"ns"
+"49","lm formula for Cropping+Fertilization","Fisher","Model","R2: 0.399165524715658; adjusted R2: 0.329838469875157",NA,NA,NA,NA
+"50","lm formula for Cropping+Fertilization","Fisher","Cropping",NA,NA,NA,0.54916611373753,"ns"
+"51","lm formula for Cropping+Fertilization","Fisher","Fertilization",NA,NA,NA,0.00148620186074355,"**"
+"52","lm formula for Cropping+Fertilization","Fisher","Residuals",NA,NA,NA,NA,NA
+"53","lm formula for Cropping+Fertilization","Fisher","(Intercept)",NA,91.2037153880349,10.4334495054803,3.22666040109018e-09,"***"
+"54","lm formula for Cropping+Fertilization","Fisher","CroppingRC",NA,-6.33229602324261,10.4334495054803,0.549166113737529,"ns"
+"55","lm formula for Cropping+Fertilization","Fisher","FertilizationNPK",NA,14.5064978470599,12.7783137727601,0.266630699342163,"ns"
+"56","lm formula for Cropping+Fertilization","Fisher","FertilizationNPKS",NA,-36.477741133586,12.7783137727601,0.00835046730945714,"**"
+"57","lm formula for Cropping+Fertilization","Pielou","Model","R2: 0.628622522950921; adjusted R2: 0.585771275599104",NA,NA,NA,NA
+"58","lm formula for Cropping+Fertilization","Pielou","Cropping",NA,NA,NA,0.120196635923445,"ns"
+"59","lm formula for Cropping+Fertilization","Pielou","Fertilization",NA,NA,NA,4.16600672840728e-06,"***"
+"60","lm formula for Cropping+Fertilization","Pielou","Residuals",NA,NA,NA,NA,NA
+"61","lm formula for Cropping+Fertilization","Pielou","(Intercept)",NA,0.445857854498282,0.0293116487196304,1.85786904713133e-14,"***"
+"62","lm formula for Cropping+Fertilization","Pielou","CroppingRC",NA,0.0470952726300762,0.0293116487196304,0.120196635923446,"ns"
+"63","lm formula for Cropping+Fertilization","Pielou","FertilizationNPK",NA,0.143732049073595,0.0358992914413992,0.000462946670644844,"***"
+"64","lm formula for Cropping+Fertilization","Pielou","FertilizationNPKS",NA,-0.0848150946472366,0.0358992914413992,0.0259119752057067,"*"
+"65","lm formula for Cropping+Fertilization","Coverage","Model","R2: 0.219385655701168; adjusted R2: 0.129314769820534",NA,NA,NA,NA
+"66","lm formula for Cropping+Fertilization","Coverage","Cropping",NA,NA,NA,0.0549526774419617,"ns"
+"67","lm formula for Cropping+Fertilization","Coverage","Fertilization",NA,NA,NA,0.214519625585623,"ns"
+"68","lm formula for Cropping+Fertilization","Coverage","Residuals",NA,NA,NA,NA,NA
+"69","lm formula for Cropping+Fertilization","Coverage","(Intercept)",NA,0.994508333333333,0.000638584840323189,3.82594121021078e-66,"***"
+"70","lm formula for Cropping+Fertilization","Coverage","CroppingRC",NA,0.0012833333333333,0.000638584840323189,0.0549526774419617,"ns"
+"71","lm formula for Cropping+Fertilization","Coverage","FertilizationNPK",NA,0.000344999999999953,0.000782103508134242,0.662774019636908,"ns"
+"72","lm formula for Cropping+Fertilization","Coverage","FertilizationNPKS",NA,0.00136000000000001,0.000782103508134242,0.0938817765983464,"ns"

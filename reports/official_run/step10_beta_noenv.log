@@ -1,0 +1,421 @@
+STEP: Rcode\Step10_BetaDiversity_withoutEnv.R 
+WORKING DIRECTORY: C:/microeco_runtime/protocol_run 
+STARTED: 2026-12-15 19:32:52 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(magrittr)
+
+> library(ggplot2)
+
+> theme_set(theme_bw())
+
+> output_dir <- "./Output/1.Amplicon/Stage5_BetaDiversity"
+
+> if (!dir.exists(output_dir)) {
++     dir.create(output_dir, recursive = TRUE)
++ }
+
+> input_path <- "./Output/1.Amplicon/Stage2_amplicon_microtable/amplicon_16S_microtable.RData"
+
+> if (!file.exists(input_path)) {
++     stop("Please first run the scripts in Stage2 !")
++ }
+
+> load(input_path)
+
+> input_path <- "./Output/1.Amplicon/Stage2_amplicon_microtable/amplicon_16S_microtable_rarefy.RData"
+
+> load(input_path)
+
+> tmp_microtable_rhizo <- clone(amplicon_16S_microtable)
+
+> tmp_microtable_rhizo$sample_table %<>% .[.$Compartment == 
++     "Rhizosphere", ]
+
+> tmp_microtable_rhizo$tidy_dataset()
+
+> tmp_microtable_rarefy_rhizo <- clone(amplicon_16S_microtable_rarefy)
+
+> tmp_microtable_rarefy_rhizo$sample_table %<>% .[.$Compartment == 
++     "Rhizosphere", ]
+
+> tmp_microtable_rarefy_rhizo$tidy_dataset()
+
+> measure <- "bray"
+
+> tmp_microtable_rarefy_rhizo$cal_betadiv(method = measure, 
++     unifrac = TRUE)
+Accumulate the abundance along the tree branches...
+Compute pairwise distances ...
+Completed!
+
+> write.csv(tmp_microtable_rarefy_rhizo$beta_diversity[[measure]], 
++     file.path(output_dir, "BetaDiv_rarefy_rhizo_bray.csv"))
+
+> write.csv(tmp_microtable_rarefy_rhizo$beta_diversity$wei_unifrac, 
++     file.path(output_dir, "BetaDiv_rarefy_rhizo_weightedUniFrac.csv"))
+
+> write.csv(tmp_microtable_rarefy_rhizo$beta_diversity$unwei_unifrac, 
++     file.path(output_dir, "BetaDiv_rarefy_rhizo_unweightedUniFrac.csv"))
+
+> measure <- "jaccard"
+
+> tmp_microtable_rarefy_rhizo$cal_betadiv(method = measure)
+
+> write.csv(tmp_microtable_rarefy_rhizo$beta_diversity[[measure]], 
++     file.path(output_dir, "BetaDiv_rarefy_rhizo_jaccard_binary.csv"))
+
+> measure <- "aitchison"
+
+> tmp_microtable_rhizo$cal_betadiv(method = measure)
+
+> write.csv(tmp_microtable_rhizo$beta_diversity[[measure]], 
++     file.path(output_dir, "BetaDiv_rarefy_rhizo_aitchison.csv"))
+
+> measure <- "bray"
+
+> tmp_microtable_rarefy_rhizo$cal_betadiv(method = measure)
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     group = "Group", measure = measure)
+
+> t1$cal_ordination(method = "PCoA", ncomp = 2)
+
+> write.csv(t1$res_ordination$scores, file.path(output_dir, 
++     "BetaDiv_Rhizo_rarefy_PCoA_Bray_Score.csv"))
+
+> g1 <- t1$plot_ordination(plot_color = "Group", plot_shape = "Group", 
++     plot_type = c("point", "ellipse"))
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_PCoA_Bray.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> measure <- "aitchison"
+
+> t2 <- trans_beta$new(dataset = tmp_microtable_rhizo, 
++     group = "Group", measure = measure)
+
+> t2$cal_ordination(method = "PCoA", ncomp = 2)
+
+> write.csv(t2$res_ordination$scores, file.path(output_dir, 
++     "BetaDiv_Rhizo_nonrarefy_PCoA_Aitchison_Score.csv"))
+
+> g2 <- t2$plot_ordination(plot_color = "Group", plot_shape = "Group", 
++     plot_type = c("point", "ellipse"))
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_nonrarefy_PCoA_Aitchison.png"), 
++     g2, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> measure <- "bray"
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     group = "Group", measure = measure)
+
+> t1$cal_ordination(method = "NMDS")
+Run 0 stress 0.1477509 
+Run 1 stress 0.1617304 
+Run 2 stress 0.1946128 
+Run 3 stress 0.1838515 
+Run 4 stress 0.1477269 
+... New best solution
+... Procrustes: rmse 0.005643705  max resid 0.02194119 
+Run 5 stress 0.1690264 
+Run 6 stress 0.1492382 
+Run 7 stress 0.1617264 
+Run 8 stress 0.1477269 
+... Procrustes: rmse 3.049409e-06  max resid 8.615728e-06 
+... Similar to previous best
+Run 9 stress 0.1696487 
+Run 10 stress 0.1571425 
+Run 11 stress 0.151332 
+Run 12 stress 0.1733916 
+Run 13 stress 0.1639989 
+Run 14 stress 0.1912628 
+Run 15 stress 0.1802452 
+Run 16 stress 0.199378 
+Run 17 stress 0.1492382 
+Run 18 stress 0.1696487 
+Run 19 stress 0.1528605 
+Run 20 stress 0.1571551 
+*** Best solution repeated 1 times
+
+> write.csv(t1$res_ordination$scores, file.path(output_dir, 
++     "BetaDiv_Rhizo_rarefy_NMDS_Bray_Score.csv"))
+
+> g1 <- t1$plot_ordination(plot_color = "Group", plot_shape = "Group", 
++     plot_type = c("point", "ellipse"), NMDS_stress_pos = c(1.1, 
++         1.4), NMDS_stress_text_prefix = "Stress: ")
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_NMDS_Bray.png"), 
++     g1, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> measure <- "aitchison"
+
+> t2 <- trans_beta$new(dataset = tmp_microtable_rhizo, 
++     group = "Group", measure = measure)
+
+> t2$cal_ordination(method = "NMDS")
+Run 0 stress 0.09756215 
+Run 1 stress 0.09756211 
+... New best solution
+... Procrustes: rmse 5.304972e-05  max resid 0.0002213928 
+... Similar to previous best
+Run 2 stress 0.09756219 
+... Procrustes: rmse 0.0001095446  max resid 0.0005055767 
+... Similar to previous best
+Run 3 stress 0.09756228 
+... Procrustes: rmse 0.0002858202  max resid 0.001326122 
+... Similar to previous best
+Run 4 stress 0.113117 
+Run 5 stress 0.1073766 
+Run 6 stress 0.09759681 
+... Procrustes: rmse 0.006699881  max resid 0.02649813 
+Run 7 stress 0.09759659 
+... Procrustes: rmse 0.006706354  max resid 0.02667799 
+Run 8 stress 0.09759661 
+... Procrustes: rmse 0.006704389  max resid 0.02659484 
+Run 9 stress 0.1105703 
+Run 10 stress 0.1032296 
+Run 11 stress 0.09759672 
+... Procrustes: rmse 0.006715683  max resid 0.02681539 
+Run 12 stress 0.09759671 
+... Procrustes: rmse 0.006712762  max resid 0.02681614 
+Run 13 stress 0.1076402 
+Run 14 stress 0.09756211 
+... Procrustes: rmse 0.0001567414  max resid 0.0007283697 
+... Similar to previous best
+Run 15 stress 0.1045619 
+Run 16 stress 0.1073757 
+Run 17 stress 0.1031949 
+Run 18 stress 0.09759668 
+... Procrustes: rmse 0.006711916  max resid 0.02679413 
+Run 19 stress 0.09759661 
+... Procrustes: rmse 0.006706301  max resid 0.02673143 
+Run 20 stress 0.09759663 
+... Procrustes: rmse 0.006709575  max resid 0.0267579 
+*** Best solution repeated 4 times
+
+> write.csv(t1$res_ordination$scores, file.path(output_dir, 
++     "BetaDiv_Rhizo_nonrarefy_NMDS_Aitchison_Score.csv"))
+
+> g2 <- t2$plot_ordination(plot_color = "Group", plot_shape = "Group", 
++     plot_type = c("point", "ellipse"), NMDS_stress_pos = c(1.1, 
++         1.3), NMDS_stress_text_prefix = "Stress: ")
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_nonrarefy_NMDS_Aitchison.png"), 
++     g2, base_aspect_ratio = 1.2, dpi = 300, base_height = 6)
+
+> tmp_microtable_rarefy_rhizo_genus <- tmp_microtable_rarefy_rhizo$merge_taxa(taxa = "Genus")
+
+> tmp_microtable_rarefy_rhizo_genus$tax_table %<>% .[.$Genus != 
++     "g__", ]
+
+> tmp_microtable_rarefy_rhizo_genus$tax_table %<>% .[!grepl("\\d+", 
++     .$Genus), ]
+
+> tmp_microtable_rarefy_rhizo_genus$tidy_dataset()
+
+> rownames(tmp_microtable_rarefy_rhizo_genus$tax_table) <- rownames(tmp_microtable_rarefy_rhizo_genus$otu_table) <- gsub("g__", 
++     "", tmp_microtable_rarefy_rhizo_genus$tax_table$Genus)
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo_genus)
+
+> t1$cal_ordination(method = "PCA", trans = TRUE, scale_species = TRUE, 
++     scale_species_ratio = 1)
+
+> t1$cal_ordination(method = "PCA", scale_species = TRUE, 
++     scale_species_ratio = 1)
+
+> write.csv(t1$res_ordination$scores, file.path(output_dir, 
++     "BetaDiv_Rhizo_rarefy_PCA_Genus_Score.csv"))
+
+> write.csv(t1$res_ordination$loading, file.path(output_dir, 
++     "BetaDiv_Rhizo_rarefy_PCA_Genus_Loading.csv"))
+
+> g1 <- t1$plot_ordination(plot_color = "Group", loading_arrow = TRUE)
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_PCA_Genus.png"), 
++     g1, base_aspect_ratio = 1.25, dpi = 300, base_height = 6)
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo_genus)
+
+> t1$cal_ordination(method = "DCA", scale_species = TRUE)
+
+> write.csv(t1$res_ordination$scores, file.path(output_dir, 
++     "BetaDiv_Rhizo_rarefy_DCA_Genus_Score.csv"))
+
+> write.csv(t1$res_ordination$loading, file.path(output_dir, 
++     "BetaDiv_Rhizo_rarefy_DCA_Genus_Loading.csv"))
+
+> g1 <- t1$plot_ordination(plot_color = "Group", loading_arrow = TRUE)
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_DCA_Genus.png"), 
++     g1, base_aspect_ratio = 1.25, dpi = 300, base_height = 6)
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     group = "Cropping", measure = "bray")
+
+> t1$cal_group_distance(within_group = TRUE, by_group = "Fertilization")
+
+> t1$res_group_distance %<>% .[!.$Fertilization %in% 
++     c("CK vs CK", "NPK vs NPK", "NPKS vs NPKS"), ]
+
+> write.csv(t1$res_group_distance, file.path(output_dir, 
++     "BetaDiv_Rhizo_rarefy_bray_Cropping_within.csv"))
+
+> t1$cal_group_distance_diff(method = "wilcox")
+
+> write.csv(t1$res_group_distance_diff, file.path(output_dir, 
++     "BetaDiv_Rhizo_rarefy_bray_Cropping_within_diff.csv"))
+
+> g1 <- t1$plot_group_distance()
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_bray_Cropping_within_boxplot.png"), 
++     g1, base_aspect_ratio = 1.25, dpi = 300, base_height = 6)
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     group = "Fertilization", measure = "bray")
+
+> t1$cal_group_distance(within_group = TRUE, by_group = "Cropping")
+
+> t1$cal_group_distance_diff(method = "anova")
+
+> g1 <- t1$plot_group_distance()
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_bray_Fertilization_within_boxplot.png"), 
++     g1, base_aspect_ratio = 1.25, dpi = 300, base_height = 6)
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     group = "Fertilization", measure = "bray")
+
+> t1$cal_group_distance(within_group = FALSE, by_group = "Cropping")
+
+> t1$cal_group_distance_diff(method = "anova")
+
+> g1 <- t1$plot_group_distance()
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_bray_Fertilization_between_boxplot.png"), 
++     g1, base_aspect_ratio = 1.25, dpi = 300, base_height = 6)
+
+> t1$cal_group_distance_diff(method = "wilcox", by_group = "Cropping")
+
+> g1 <- t1$plot_group_distance(xtext_angle = 0, add = "jitter") + 
++     theme(legend.title = element_blank(), legend.text = element_text(size = 12))
+
+> cowplot::save_plot(file.path(output_dir, "BetaDiv_Rhizo_rarefy_bray_Fertilization_between_boxplot_byCropping.png"), 
++     g1, base_aspect_ratio = 1.25, dpi = 300, base_height = 6)
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     measure = "bray")
+
+> t1$cal_manova(manova_all = TRUE, group = "Group")
+
+> write.csv(t1$res_manova, file.path(output_dir, "BetaDiv_rarefy_rhizo_perMANOVA_oneway_all.csv"))
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     measure = "bray")
+
+> t1$cal_manova(manova_all = FALSE, group = "Group")
+
+> write.csv(t1$res_manova, file.path(output_dir, "BetaDiv_rarefy_rhizo_perMANOVA_oneway_paired.csv"))
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     measure = "bray")
+
+> t1$cal_manova(manova_all = FALSE, group = "Fertilization", 
++     by_group = "Cropping")
+
+> write.csv(t1$res_manova, file.path(output_dir, "BetaDiv_rarefy_rhizo_perMANOVA_oneway_bygroup.csv"))
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     measure = "bray")
+
+> t1$cal_manova(manova_set = "Cropping*Fertilization")
+
+> write.csv(t1$res_manova, file.path(output_dir, "BetaDiv_rarefy_rhizo_perMANOVA_twoway.csv"))
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     measure = "bray")
+
+> t1$cal_anosim(paired = FALSE, group = "Group")
+
+> write.csv(t1$res_anosim, file.path(output_dir, "BetaDiv_rarefy_rhizo_ANOSIM_all.csv"))
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     measure = "bray")
+
+> t1$cal_anosim(paired = TRUE, group = "Group")
+
+> write.csv(t1$res_anosim, file.path(output_dir, "BetaDiv_rarefy_rhizo_ANOSIM_paired.csv"))
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     measure = "bray")
+
+> t1$cal_anosim(paired = TRUE, group = "Fertilization", 
++     by_group = "Cropping")
+
+> write.csv(t1$res_anosim, file.path(output_dir, "BetaDiv_rarefy_rhizo_ANOSIM_bygroup.csv"))
+
+> t1 <- trans_beta$new(dataset = tmp_microtable_rarefy_rhizo, 
++     group = "Group", measure = "bray")
+
+> t1$cal_betadisper()
+
+> capture.output(t1$res_betadisper, file = file.path(output_dir, 
++     "BetaDiv_rarefy_rhizo_permdisp.txt"))
+
+
+FINISHED: 2026-12-15 19:33:37 
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] ggpubr_1.0.0    agricolae_1.3-8 magrittr_2.0.5  microeco_2.5.0 
+[5] ggplot2_4.0.5  
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.1    timeDate_4052.112   dplyr_1.2.1        
+ [4] farver_2.1.2        Biostrings_2.82.0   S7_1.0.1           
+ [7] digest_0.6.39       rpart_4.1.27        lifecycle_1.0.5    
+[10] cluster_2.1.8.3     statmod_1.5.2       compiler_4.6.2     
+[13] rlang_1.3.0         tools_4.6.2         igraph_2.3.4       
+[16] data.table_1.18.6.1 ggsignif_0.6.4      labeling_0.4.3     
+[19] statip_0.2.3        plyr_1.8.9          RColorBrewer_1.1-3 
+[22] abind_1.4-8         withr_3.0.3         purrr_1.2.2        
+[25] BiocGenerics_0.60.1 timeSeries_4052.112 fBasics_4052.98    
+[28] grid_4.6.2          stats4_4.6.2        stabledist_0.7-2   
+[31] inline_0.3.21       scales_1.4.0        iterators_1.0.14   
+[34] MASS_7.3-66         cli_3.6.6           vegan_2.7-8        
+[37] crayon_1.5.3        GUniFrac_1.9        generics_0.1.4     
+[40] reshape2_1.4.5      ape_5.8-1           stringr_1.6.0      
+[43] splines_4.6.2       parallel_4.6.2      stable_1.1.7       
+[46] XVector_0.54.0      matrixStats_1.5.0   vctrs_0.7.4        
+[49] Matrix_1.7-6        carData_3.0-6       car_3.1-5          
+[52] IRanges_2.48.0      S4Vectors_0.52.1    rmutil_1.1.10      
+[55] ggrepel_0.9.8       rstatix_1.1.0       Formula_1.2-6      
+[58] clue_0.3-68         foreach_1.5.2       tidyr_1.3.2        
+[61] spatial_7.3-19      glue_1.8.1          codetools_0.2-20   
+[64] cowplot_1.2.0       stringi_1.8.9       gtable_0.3.6       
+[67] tibble_3.3.1        pillar_1.11.1       Seqinfo_1.4.0      
+[70] R6_2.6.1            lattice_0.23-1      backports_1.5.1    
+[73] modeest_2.5.0       broom_1.0.13        Rcpp_1.1.2         
+[76] nlme_3.1-171        permute_0.10-1      mgcv_1.9-4         
+[79] pkgconfig_2.0.3    

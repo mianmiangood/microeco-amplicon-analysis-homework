@@ -1,0 +1,195 @@
+STEP: Rcode\Step13_Diffabund_ASV_comp.R 
+WORKING DIRECTORY: C:/microeco_runtime/protocol_run 
+STARTED: 2026-12-15 19:55:29 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(magrittr)
+
+> library(ggplot2)
+
+> theme_set(theme_bw())
+
+> output_dir <- "./Output/1.Amplicon/Stage6_Diff_abund"
+
+> if (!dir.exists(output_dir)) {
++     stop("Please first run the script in the last step!")
++ }
+
+> load(file.path(output_dir, "tmp_microtable_rhizo.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_metagenomeSeq.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_ALDEx2_t.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_ALDEx2_kw.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_DESeq2.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_edgeR.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_ancombc2.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_linda.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_maaslin.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_wilcox_GMPR.RData"))
+
+> load(file.path(output_dir, "ASV_Fertilization_wilcox_Wrench.RData"))
+
+> diff_taxa_list <- list()
+
+> diff_taxa_list[["metagenomeSeq"]] <- tmp_metagenomeSeq$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> diff_taxa_list[["ALDEx2_t"]] <- tmp_ALDEx2_t$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> diff_taxa_list[["ALDEx2_kw"]] <- tmp_ALDEx2_kw$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> diff_taxa_list[["DESeq2"]] <- tmp_DESeq2$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> diff_taxa_list[["edgeR"]] <- tmp_edgeR$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> diff_taxa_list[["ancombc2"]] <- tmp_ancombc2$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> diff_taxa_list[["linda"]] <- tmp_linda$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> diff_taxa_list[["maaslin"]] <- tmp_maaslin$res_diff %>% 
++     .[.$by_group == "abundance", ] %>% .[grepl("*", .$Significance, 
++     fixed = TRUE), ] %>% .$Taxa %>% gsub(".*\\|", "", .)
+
+> diff_taxa_list[["GMPR_wilcox"]] <- tmp_GMPR_wilcox$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> diff_taxa_list[["Wrench_wilcox"]] <- tmp_Wrench_wilcox$res_diff %>% 
++     .[grepl("*", .$Significance, fixed = TRUE), ] %>% .$Taxa %>% 
++     gsub(".*\\|", "", .)
+
+> all_taxa_names <- rownames(tmp_microtable_rhizo$otu_table)
+
+> tmp <- lapply(diff_taxa_list, function(x) {
++     vec <- match(all_taxa_names, x)
++     names(vec) <- all_taxa_names
++     vec[is.na(vec)] <- 0
++     vec[vec > 0] <- 1
++     vec
++ })
+
+> tmp1 <- do.call(rbind, tmp) %>% t %>% as.data.frame
+
+> tmp_mtobj <- microtable$new(otu_table = tmp1, tax_table = tmp_microtable_rhizo$tax_table)
+
+> tmp_transvennobj <- trans_venn$new(tmp_mtobj, ratio = "numratio", 
++     name_joint = "-")
+
+> tmp_transvennobj$data_summary %<>% .[.$Counts > 4, 
++     ]
+
+> g1 <- tmp_transvennobj$plot_bar(sort_samples = FALSE)
+
+> cowplot::save_plot(file.path(output_dir, "diff_methods_singlefactor_threegroups_venn_bar.png"), 
++     g1, base_aspect_ratio = 1.5, dpi = 300, base_height = 7)
+
+> tmp_transvennobj_mt <- tmp_transvennobj$trans_comm(use_frequency = TRUE)
+
+> tmp_transvennobj_mt$otu_table %<>% .[, colnames(.) %in% 
++     rownames(tmp_transvennobj$data_summary)]
+
+> tmp_transvennobj_mt$tidy_dataset()
+
+> tmp_transvennobj_mt$cal_abund()
+
+> write.csv(tmp_transvennobj_mt$taxa_abund$Genus, file.path(output_dir, 
++     "diff_methods_singlefactor_threegroups_venn_comp_Genus.csv"))
+
+> library(tibble)
+
+> tmp_x <- tmp_transvennobj$data_summary %>% rownames_to_column %>% 
++     .[order(.$Counts, decreasing = TRUE), ] %>% .$rowname
+
+> tmp_transvennobj_mt_abund <- trans_abund$new(dataset = tmp_transvennobj_mt, 
++     taxrank = "Genus", ntaxa = 10, use_percentage = TRUE)
+
+> g2 <- tmp_transvennobj_mt_abund$plot_bar(bar_full = FALSE, 
++     legend_text_italic = T, xtext_angle = 50, order_x = tmp_x) + 
++     ylab("Ratio (%)") + theme(legend.position = "left", plot.margin = unit(c(0, 
++     0, 0, 4), "cm"))
+
+> cowplot::save_plot(file.path(output_dir, "diff_methods_singlefactor_threegroups_venn_comp_Genus.png"), 
++     g2, base_aspect_ratio = 1.5, dpi = 300, base_height = 8)
+
+
+FINISHED: 2026-12-15 19:55:51 
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] tibble_3.3.1   magrittr_2.0.5 microeco_2.5.0 ggplot2_4.0.5 
+
+loaded via a namespace (and not attached):
+ [1] SummarizedExperiment_1.44.0 gtable_0.3.6               
+ [3] Biobase_2.74.1              lattice_0.23-1             
+ [5] vctrs_0.7.4                 tools_4.6.2                
+ [7] generics_0.1.4              yulab.utils_0.2.7          
+ [9] stats4_4.6.2                parallel_4.6.2             
+[11] cluster_2.1.8.3             pkgconfig_2.0.3            
+[13] Matrix_1.7-6                data.table_1.18.6.1        
+[15] ggplotify_0.1.4             RColorBrewer_1.1-3         
+[17] S7_1.0.1                    S4Vectors_0.52.1           
+[19] lifecycle_1.0.5             compiler_4.6.2             
+[21] farver_2.1.2                stringr_1.6.0              
+[23] DESeq2_1.54.1               Seqinfo_1.4.0              
+[25] codetools_0.2-20            permute_0.10-1             
+[27] ggfun_0.2.3                 pillar_1.11.1              
+[29] MASS_7.3-66                 BiocParallel_1.48.0        
+[31] DelayedArray_0.40.0         vegan_2.7-8                
+[33] abind_1.4-8                 nlme_3.1-171               
+[35] tidyselect_1.2.1            locfit_1.5-9.12            
+[37] aplot_0.3.2                 digest_0.6.39              
+[39] stringi_1.8.9               dplyr_1.2.1                
+[41] reshape2_1.4.5              labeling_0.4.3             
+[43] splines_4.6.2               cowplot_1.2.0              
+[45] grid_4.6.2                  cli_3.6.6                  
+[47] SparseArray_1.14.0          patchwork_1.3.2            
+[49] S4Arrays_1.14.0             ape_5.8-1                  
+[51] withr_3.0.3                 scales_1.4.0               
+[53] XVector_0.54.0              matrixStats_1.5.0          
+[55] igraph_2.3.4                GenomicRanges_1.66.0       
+[57] IRanges_2.48.0              mgcv_1.9-4                 
+[59] gridGraphics_0.5-1          rlang_1.3.0                
+[61] Rcpp_1.1.2                  glue_1.8.1                 
+[63] BiocGenerics_0.60.1         R6_2.6.1                   
+[65] plyr_1.8.9                  MatrixGenerics_1.26.0      
+[67] fs_2.1.0                   

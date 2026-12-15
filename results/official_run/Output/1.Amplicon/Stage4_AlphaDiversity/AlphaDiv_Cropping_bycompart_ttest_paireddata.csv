@@ -1,0 +1,4 @@
+"","Comparison","by_group","Measure","Method","Group","P.unadj","P.adj","log2FoldChange","Significance"
+"1","RC - CC","Bulk soil","Shannon","t.test","RC",0.0280821983148662,0.0421232974722993,0.0138644072093021,"*"
+"2","RC - CC","Rhizosphere","Shannon","t.test","CC",0.27317015954793,0.27317015954793,-0.0195147978108934,"ns"
+"3","RC - CC","Endophyte","Shannon","t.test","RC",0.0187602056683333,0.0421232974722993,0.120385246166852,"*"

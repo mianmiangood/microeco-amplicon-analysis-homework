@@ -1,0 +1,126 @@
+STEP: Rcode\Step22_ML_Regress_Genus.R 
+WORKING DIRECTORY: C:/microeco_runtime/protocol_run 
+STARTED: 2026-12-15 19:59:44 
+R: R version 4.6.2 (2026-10-29 ucrt) 
+MICROECO: 2.5.0 
+
+
+> library(microeco)
+
+> library(magrittr)
+
+> output_dir <- "Output/1.Amplicon/Stage7_Machine_learning"
+
+> if (!dir.exists(output_dir)) {
++     dir.create(output_dir, recursive = TRUE)
++ }
+
+> input_path <- "Output/1.Amplicon/Stage2_amplicon_microtable/amplicon_16S_microtable.RData"
+
+> if (!file.exists(input_path)) {
++     stop("Please first run the scripts in Stage2 !")
++ }
+
+> load(input_path)
+
+> set.seed(123)
+
+> tmp_microtable <- clone(amplicon_16S_microtable)
+
+> tmp_microtable$cal_abund(rel = TRUE)
+
+> taxa_level <- "Genus"
+
+> y_response <- "pH"
+
+> t1 <- trans_classifier$new(dataset = tmp_microtable, 
++     y.response = y_response, x.predictors = taxa_level)
+
+> t1$cal_split(prop.train = 3/4)
+
+> write.csv(t1$data_train, file.path(output_dir, paste0("Regression_", 
++     taxa_level, "_", y_response, "_split_data_train.csv")))
+
+> write.csv(t1$data_test, file.path(output_dir, paste0("Regression_", 
++     taxa_level, "_", y_response, "_split_data_test.csv")))
+
+> t1$set_trainControl()
+
+> t1$cal_train(method = "rf")
+
+> t1$cal_predict()
+
+> t1$cal_feature_imp(scale = TRUE)
+
+> write.csv(t1$res_feature_imp, file.path(output_dir, 
++     paste0("Regression_", taxa_level, "_", y_response, "_model_rf_feature_importance.csv")))
+
+> g1 <- t1$plot_feature_imp(coord_flip = FALSE, colour = "red", 
++     fill = "red", width = 0.6) + ylab("IncNodePurity")
+
+> cowplot::save_plot(file.path(output_dir, paste0("Regression_", 
++     taxa_level, "_", y_response, "_model_rf_feature_importance.png")), 
++     g1, base_aspect_ratio = 1.3, dpi = 300, base_height = 6)
+
+> save(t1, file = file.path(output_dir, paste0("Regression_", 
++     taxa_level, "_", y_response, "_model_rf_train_predict.RData")))
+
+> t1$cal_caretList(methodList = c("rf", "lm"))
+
+> t1$cal_caretList_resamples()
+
+> g1 <- t1$plot_caretList_resamples() + theme_bw()
+
+> cowplot::save_plot(file.path(output_dir, paste0("Regression_", 
++     taxa_level, "_", y_response, "_multiple_models_metrics.png")), 
++     g1, base_aspect_ratio = 1.1, dpi = 300, base_height = 5)
+
+
+FINISHED: 2026-12-15 20:00:34 
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] caret_7.1-0    lattice_0.23-1 magrittr_2.0.5 microeco_2.5.0 ggplot2_4.0.5 
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.1     timeDate_4052.112    dplyr_1.2.1         
+ [4] farver_2.1.2         Biostrings_2.82.0    S7_1.0.1            
+ [7] digest_0.6.39        rpart_4.1.27         timechange_0.4.0    
+[10] lifecycle_1.0.5      cluster_2.1.8.3      yardstick_1.5.0     
+[13] survival_3.8-12      compiler_4.6.2       rlang_1.3.0         
+[16] tools_4.6.2          igraph_2.3.4         data.table_1.18.6.1 
+[19] labeling_0.4.3       caretEnsemble_4.0.2  plyr_1.8.9          
+[22] RColorBrewer_1.1-3   withr_3.0.3          purrr_1.2.2         
+[25] BiocGenerics_0.60.1  nnet_7.3-21          grid_4.6.2          
+[28] stats4_4.6.2         future_1.83.0        globals_0.20.0      
+[31] scales_1.4.0         iterators_1.0.14     MASS_7.3-66         
+[34] cli_3.6.6            vegan_2.7-8          crayon_1.5.3        
+[37] generics_0.1.4       future.apply_1.21.0  reshape2_1.4.5      
+[40] ape_5.8-1            stringr_1.6.0        splines_4.6.2       
+[43] parallel_4.6.2       XVector_0.54.0       vctrs_0.7.4         
+[46] hardhat_1.4.4        Matrix_1.7-6         IRanges_2.48.0      
+[49] patchwork_1.3.2      S4Vectors_0.52.1     listenv_1.1.0       
+[52] foreach_1.5.2        gower_1.0.2          tidyr_1.3.2         
+[55] recipes_1.4.0        glue_1.8.1           parallelly_1.50.0   
+[58] codetools_0.2-20     cowplot_1.2.0        rsample_1.3.2       
+[61] lubridate_1.9.5      stringi_1.8.9        gtable_0.3.6        
+[64] tibble_3.3.1         furrr_0.4.0          pillar_1.11.1       
+[67] Seqinfo_1.4.0        ipred_0.9-16         randomForest_4.7-1.2
+[70] lava_1.11            R6_2.6.1             class_7.3-24        
+[73] Rcpp_1.1.2           nlme_3.1-171         prodlim_2026.03.11  
+[76] permute_0.10-1       mgcv_1.9-4           pkgconfig_2.0.3     

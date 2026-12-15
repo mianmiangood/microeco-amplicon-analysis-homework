@@ -1,0 +1,11 @@
+"normalization","samples","features","min_value","median_value","max_value"
+"amplicon_16S_microtable_CLR",90,33018,-0.351078934428395,-0.155636998125799,11.5107536086238
+"amplicon_16S_microtable_CSS",90,33018,0,0,77084.4594594599
+"amplicon_16S_microtable_DESeq2",90,33018,0,0,135551.930710824
+"amplicon_16S_microtable_GMPR",90,33018,0,0,170098.078016888
+"amplicon_16S_microtable_RCLR",90,33018,-4.49736961099595,0.00312054426419735,4.00848171000625
+"amplicon_16S_microtable_RLE",90,33018,0,0,148308.037468202
+"amplicon_16S_microtable_TMM",90,33018,0,0,119039.578739828
+"amplicon_16S_microtable_TSS",90,33018,0,0,0.752026576644376
+"amplicon_16S_microtable_Wrench",90,33018,0,0,332260.978675856
+"amplicon_16S_microtable_rarefy",90,22777,0,0,15093

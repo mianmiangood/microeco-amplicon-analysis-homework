@@ -1,0 +1,13 @@
+"","by_group","Method","Measure","Factors","Df","Fvalue","P.unadj","Significance"
+"1","Bulk soil","anova formula for Cropping*Fertilization","Shannon","Cropping",1,3.67621278248346,0.0671719497906608,"ns"
+"2","Bulk soil","anova formula for Cropping*Fertilization","Shannon","Fertilization",2,2.28945353537934,0.123023337669486,"ns"
+"3","Bulk soil","anova formula for Cropping*Fertilization","Shannon","Cropping:Fertilization",2,1.59793782253337,0.223099368273977,"ns"
+"4","Bulk soil","anova formula for Cropping*Fertilization","Shannon","Residuals",24,NA,NA,NA
+"5","Rhizosphere","anova formula for Cropping*Fertilization","Shannon","Cropping",1,0.363526538852051,0.552209669773647,"ns"
+"6","Rhizosphere","anova formula for Cropping*Fertilization","Shannon","Fertilization",2,2.72861270815492,0.0855525272087507,"ns"
+"7","Rhizosphere","anova formula for Cropping*Fertilization","Shannon","Cropping:Fertilization",2,2.84286801598382,0.0779760163917078,"ns"
+"8","Rhizosphere","anova formula for Cropping*Fertilization","Shannon","Residuals",24,NA,NA,NA
+"9","Endophyte","anova formula for Cropping*Fertilization","Shannon","Cropping",1,1.8308401077471,0.18863771877837,"ns"
+"10","Endophyte","anova formula for Cropping*Fertilization","Shannon","Fertilization",2,27.0797775671257,7.02667642171685e-07,"***"
+"11","Endophyte","anova formula for Cropping*Fertilization","Shannon","Cropping:Fertilization",2,4.01061442782662,0.031425266285844,"*"
+"12","Endophyte","anova formula for Cropping*Fertilization","Shannon","Residuals",24,NA,NA,NA

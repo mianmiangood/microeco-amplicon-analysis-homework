@@ -1,0 +1,4 @@
+"","Comparison","by_group","Measure","Method","Group","P.unadj","P.adj","log2FoldChange","Significance"
+"1","RC - CC","Bulk soil","Shannon","Wilcoxon Rank Sum Test","RC",0.0625,0.09375,0.0167222848915748,"ns"
+"2","RC - CC","Rhizosphere","Shannon","Wilcoxon Rank Sum Test","CC",0.3125,0.3125,-0.0274871275067181,"ns"
+"3","RC - CC","Endophyte","Shannon","Wilcoxon Rank Sum Test","RC",0.0625,0.09375,0.271807590185747,"ns"
